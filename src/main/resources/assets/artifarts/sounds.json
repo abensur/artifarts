@@ -1,0 +1,47 @@
+{
+  "artifarts:wet_fart": {
+    "sounds": ["artifarts:artifarts/wet_fart"],
+    "subtitle": "subtitles.artifarts.wet_fart"
+  },
+  "artifarts:silent_deadly": {
+    "sounds": ["artifarts:artifarts/silent_deadly"],
+    "subtitle": "subtitles.artifarts.silent_deadly"
+  },
+  "artifarts:high_pitched_squeak": {
+    "sounds": ["artifarts:artifarts/high_pitched_squeak"],
+    "subtitle": "subtitles.artifarts.high_pitched_squeak"
+  },
+  "artifarts:deep_rumble": {
+    "sounds": ["artifarts:artifarts/deep_rumble"],
+    "subtitle": "subtitles.artifarts.deep_rumble"
+  },
+  "artifarts:rapid_fire": {
+    "sounds": ["artifarts:artifarts/rapid_fire"],
+    "subtitle": "subtitles.artifarts.rapid_fire"
+  },
+  "artifarts:slide_whistle": {
+    "sounds": ["artifarts:artifarts/slide_whistle"],
+    "subtitle": "subtitles.artifarts.slide_whistle"
+  },
+  "artifarts:squeaky_toy": {
+    "sounds": ["artifarts:artifarts/squeaky_toy"],
+    "subtitle": "subtitles.artifarts.squeaky_toy"
+  },
+  "artifarts:thunder_crack": {
+    "sounds": ["artifarts:artifarts/thunder_crack"],
+    "subtitle": "subtitles.artifarts.thunder_crack"
+  },
+  "artifarts:master": {
+    "sounds": [
+      "artifarts:artifarts/wet_fart",
+      "artifarts:artifarts/silent_deadly",
+      "artifarts:artifarts/high_pitched_squeak",
+      "artifarts:artifarts/deep_rumble",
+      "artifarts:artifarts/rapid_fire",
+      "artifarts:artifarts/slide_whistle",
+      "artifarts:artifarts/squeaky_toy",
+      "artifarts:artifarts/thunder_crack"
+    ],
+    "subtitle": "subtitles.artifarts.master"
+  }
+}

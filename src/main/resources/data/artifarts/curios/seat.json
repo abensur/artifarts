@@ -1,0 +1,7 @@
+{
+  "slot_type": "seat",
+  "icon": "artifarts:item/cushion_slot",
+  "max_size": 1,
+  "priority": 10,
+  "cosmetic": false
+}

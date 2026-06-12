@@ -1,5 +1,8 @@
 package com.artifarts;
 
+import com.artifarts.item.ArtifactsItems;
+import com.artifarts.sound.ArtifartsSounds;
+import com.artifarts.curio.SeatSlotHandler;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -25,12 +28,13 @@ public class Artifarts {
         LOGGER.info("Artifarts mod initializing...");
 
         // Register items
-        // TODO: Create and register ItemRegister.ITEMS deferred register (Task 3)
-        // ItemRegister.ITEMS.register(modEventBus);
+        ArtifactsItems.ITEMS.register(modEventBus);
 
         // Register sounds
-        // TODO: Create and register SoundRegister.SOUNDS deferred register (Task 4)
-        // SoundRegister.SOUNDS.register(modEventBus);
+        ArtifartsSounds.SOUNDS.register(modEventBus);
+
+        // Register Curio slot handler
+        modEventBus.register(SeatSlotHandler.class);
 
         // Register common setup event
         modEventBus.addListener(this::commonSetup);
@@ -42,13 +46,11 @@ public class Artifarts {
     }
 
     /**
-     * Common setup - runs on both client and server
-     * Placeholder for future initialization logic
+     * Common setup - runs on both client and server.
+     * Curio slot handler registration happens in SeatSlotHandler.onCommonSetup
      */
     private void commonSetup(FMLCommonSetupEvent event) {
         LOGGER.info("Artifarts common setup complete");
-        // Future: Register Curio slot handler
-        // TODO: Register curio slot handler in Task 8
     }
 
     /**
