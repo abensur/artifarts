@@ -9,7 +9,7 @@
  * A API key fica no servidor; o cliente nunca a vê.
  */
 import { $ } from "bun";
-import { mkdirSync, existsSync, readFileSync, readdirSync } from "node:fs";
+import { mkdirSync, existsSync, readFileSync, readdirSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = join(import.meta.dir, "..");
@@ -66,9 +66,12 @@ const HTML = `<!doctype html>
   button.install { background:#2e7d4f; } button.install:hover { background:#37925; }
   .current { margin:10px 0 4px; } .current span { font-size:12px; color:#9a93a8; }
   audio { width:100%; height:32px; margin-top:4px; }
-  .cand { background:#181522; border-radius:8px; padding:8px; margin-top:8px; }
-  .cand .row { justify-content:space-between; }
+  .cands { max-height:300px; overflow-y:auto; margin-top:8px; padding-right:4px; }
+  .cands::-webkit-scrollbar { width:8px; } .cands::-webkit-scrollbar-thumb { background:#3a3450; border-radius:4px; }
+  .cand { background:#181522; border-radius:8px; padding:6px 8px; margin-bottom:6px; }
+  .cand .row { justify-content:space-between; margin-top:0; }
   .cand b { font-size:12px; color:#bdb4d6; }
+  button.discard { background:#5a3037; padding:6px 10px; } button.discard:hover { background:#74404a; }
   .msg { font-size:12px; margin-top:8px; min-height:16px; }
   .msg.ok { color:#5fd08a; } .msg.err { color:#e07777; }
 </style></head><body>
@@ -93,7 +96,7 @@ async function refresh() {
         <button onclick="gen('\${name}', this)">🎲 Gerar</button>
         <div class="msg" id="m-\${name}"></div>
       </div>
-      <div id="c-\${name}"></div>\`;
+      <div class="cands" id="c-\${name}"></div>\`;
     grid.appendChild(card);
     renderCands(name, state[name] || []);
   }
@@ -102,8 +105,9 @@ function renderCands(name, files) {
   const box = document.getElementById('c-' + name); box.innerHTML = '';
   for (const f of files) {
     const div = document.createElement('div'); div.className = 'cand';
-    div.innerHTML = \`<div class="row"><b>\${f}</b>
-      <button class="install" onclick="install('\${name}','\${f}', this)">⬇ Instalar no mod</button></div>
+    div.innerHTML = \`<div class="row"><b>\${f}</b><span>
+      <button class="discard" title="apagar candidato" onclick="discard('\${name}','\${f}', this)">🗑</button>
+      <button class="install" onclick="install('\${name}','\${f}', this)">⬇ Instalar no mod</button></span></div>
       <audio controls preload="none" src="/audio/\${name}/\${f}"></audio>\`;
     box.appendChild(div);
   }
@@ -121,6 +125,18 @@ async function gen(name, btn) {
     msg.className = 'msg ok'; msg.textContent = \`+\${body.n} candidatos\`;
   } catch (e) { msg.className = 'msg err'; msg.textContent = 'erro: ' + e.message; }
   btn.disabled = false;
+}
+async function discard(name, file, btn) {
+  const msg = document.getElementById('m-' + name);
+  btn.disabled = true;
+  try {
+    const r = await fetch('/api/discard', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ name, file }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || r.status);
+    btn.closest('.cand').remove();
+    msg.className = 'msg'; msg.textContent = \`\${file} descartado\`;
+  } catch (e) { msg.className = 'msg err'; msg.textContent = 'erro: ' + e.message; btn.disabled = false; }
 }
 async function install(name, file, btn) {
   const msg = document.getElementById('m-' + name);
@@ -177,6 +193,16 @@ Bun.serve({
         return Response.json({ error: e.message }, { status: 502 });
       }
       return Response.json({ files: candidates(name) });
+    }
+
+    if (p === "/api/discard" && req.method === "POST") {
+      const { name, file } = await req.json();
+      if (!SOUNDS[name]) return Response.json({ error: "nome inválido" }, { status: 400 });
+      if (!/^v\d+\.mp3$/.test(file)) return Response.json({ error: "arquivo inválido" }, { status: 400 });
+      const target = join(AUDITIONS, name, file);
+      if (!existsSync(target)) return Response.json({ error: "candidato não existe" }, { status: 404 });
+      unlinkSync(target);
+      return Response.json({ ok: true });
     }
 
     if (p === "/api/install" && req.method === "POST") {
