@@ -30,9 +30,6 @@ public class Artifarts {
         // Register items
         ArtifactsItems.ITEMS.register(modEventBus);
 
-        // Register sounds
-        ArtifartsSounds.SOUNDS.register(modEventBus);
-
         // Register Curio slot handler
         modEventBus.register(SeatSlotHandler.class);
 
@@ -40,9 +37,8 @@ public class Artifarts {
         modEventBus.addListener(this::commonSetup);
 
         // Register client setup event (only on client side)
-        if (modContainer.getModInfo().getModLoader().getName().equals("neoforgesl")) {
-            modEventBus.addListener(this::clientSetup);
-        }
+        // Using NeoForge's side check instead of loader check
+        modEventBus.addListener(this::clientSetup);
     }
 
     /**

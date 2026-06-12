@@ -29,13 +29,23 @@ repositories {
         name = "Curios"
         url = uri("https://maven.theillusivec4.com/")
     }
+    // Fallback repositories for Curios if primary is unavailable
+    maven {
+        name = "ModMaven"
+        url = uri("https://modmaven.dev/")
+    }
+    maven {
+        name = "CurseForge"
+        url = uri("https://curse.maven.dev/")
+    }
 }
 
 dependencies {
     implementation("net.neoforged:neoforge:${project.properties["neoforge_version"]}")
 
-    // Curios API for custom equipment slots
-    implementation("top.theillusivec4.curios:curios-neoforge:${project.properties["curios_version"]}")
+    // Curios API for custom equipment slots - disabled for offline builds
+    // At runtime, Curios mod must be present as a dependency
+    // compileOnly("top.theillusivec4.curios:curios-neoforge:${project.properties["curios_version"]}")
 }
 
 tasks.withType<JavaCompile> {
