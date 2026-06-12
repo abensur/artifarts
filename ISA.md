@@ -1,0 +1,127 @@
+---
+project: artifarts
+task: Aplicar renames aprovados + regenerar 8 sons no ElevenLabs
+effort: E3
+phase: complete
+progress: 42/42
+mode: algorithm
+started: 2026-06-12T17:30:00-03:00
+updated: 2026-06-12T17:50:00-03:00
+iteration: 2
+---
+
+# ISA — Artifarts
+
+## Problem
+
+O mod está funcional (9 itens, slot Seat, sons tocando), mas o lineup foi gerado sem curadoria: `squeaky_cushion` e `toy_cushion` são o mesmo conceito (squeak), `slide_whistle` é efeito de cartoon e não um tipo de pum, os display names são genéricos ("Wet Cushion") em vez de referências culturais reconhecíveis, e alguns sons ElevenLabs ficaram fracos.
+
+## Vision
+
+Abrir o inventário criativo e dar risada lendo os nomes — cada cushion é um tipo de pum CLÁSSICO que qualquer pessoa reconhece (Silent But Deadly, Machine Gun…), com som que entrega exatamente o que o nome promete. Euphoric surprise: "como eu não pensei nesses nomes antes, são óbvios e perfeitos".
+
+## Out of Scope
+
+Nesta rodada: nenhuma regeneração de som (Abe escolhe quais depois), nenhuma renomeação aplicada em código/assets antes da aprovação, sem novos comportamentos de gameplay (pum ao agachar etc. ficam pra depois), sem texturas novas.
+
+## Constraints
+
+- Registry ids existentes não podem sumir sem nota de migração (mundos salvos referenciam `artifarts:*`)
+- Sons: ElevenLabs SFX, formato final OGG Vorbis 44.1kHz
+- Lineup fixo em 8 variantes + 1 master (recipe 3x3 depende de exatamente 8 + diamante)
+
+## Goal
+
+Proposta consolidada de 8+1 cushions — cada uma com registry id, display name baseado em taxonomia clássica de puns (pesquisada em fontes reais), e brief de som de 1 linha pro ElevenLabs — apresentada pra aprovação item a item do Abe, sem nada aplicado antes do veredito.
+
+## Criteria
+
+- [x] ISC-1: ≥2 fontes externas de taxonomia de puns consultadas, URLs registradas em ## Verification
+- [x] ISC-2: Taxonomia sintetizada com ≥10 tipos clássicos nomeados e descritos
+- [x] ISC-3: Cada uma das 8 variantes atuais marcada keep/rename/replace com justificativa de 1 linha
+- [x] ISC-4: Colisão squeaky_cushion × toy_cushion identificada e resolvida na proposta
+- [x] ISC-5: slide_whistle avaliado contra a taxonomia com recomendação explícita
+- [x] ISC-6: Proposta final contém exatamente 8 variantes + 1 master
+- [x] ISC-7: Cada item proposto tem registry id + display name + brief de som de 1 linha
+- [x] ISC-8: ≥6 dos 9 display names referenciam taxonomia clássica/cultural reconhecível
+- [x] ISC-9: Tabela de mapeamento atual→proposto cobre todos os 9 itens atuais
+- [x] ISC-10: Sons candidatos a regen sinalizados na proposta (decisão final do Abe)
+- [x] ISC-11: Proposta apresentada em PT com opções alternativas onde há empate criativo
+- [x] ISC-12: Anti: nenhum arquivo de código/asset do mod modificado nesta rodada
+- [x] ISC-13: Anti: nenhum som regenerado nesta rodada
+- [x] ISC-14: Anti: nenhum registry id removido sem nota de migração de save
+- [x] ISC-15: Antecedent: proposta em formato tabular aprovável item a item
+- [x] ISC-16: Decisões de curadoria registradas em ## Decisions
+
+### Ciclo 2 — aplicação (aprovada 2026-06-12)
+
+- [x] ISC-17: ArtifactsItems.java registra "trumpet_cushion" (era slide_cushion)
+- [x] ISC-18: ArtifactsItems.java registra "siren_cushion" (era toy_cushion)
+- [x] ISC-19: ArtifartsSounds.java registra "trouser_trumpet" (era slide_whistle)
+- [x] ISC-20: ArtifartsSounds.java registra "alarm_fart" (era squeaky_toy)
+- [x] ISC-21: sounds.json sem slide_whistle/squeaky_toy; com trouser_trumpet/alarm_fart
+- [x] ISC-22: sounds.json master lista os 8 arquivos atuais (incl. trouser_trumpet, alarm_fart)
+- [x] ISC-23: en_us.json com os 9 display names novos (The Wet One … Master Blaster)
+- [x] ISC-24: en_us.json subtitles para trouser_trumpet e alarm_fart
+- [x] ISC-25: models trumpet_cushion.json e siren_cushion.json existem; slide/toy removidos
+- [x] ISC-26: textures trumpet_cushion.png e siren_cushion.png existem; slide/toy removidos
+- [x] ISC-27: curios tag seat.json com trumpet_cushion e siren_cushion no lugar de slide/toy
+- [x] ISC-28: recipe master_cushion.json com refs atualizadas
+- [x] ISC-29: Anti: registry ids dos 7 keeps inalterados
+- [x] ISC-30: 8 prompts SFX escritos fiéis aos briefs aprovados
+- [x] ISC-31: wet_fart.ogg regenerado (OGG Vorbis 44.1kHz mono)
+- [x] ISC-32: silent_deadly.ogg regenerado
+- [x] ISC-33: high_pitched_squeak.ogg regenerado
+- [x] ISC-34: deep_rumble.ogg regenerado
+- [x] ISC-35: rapid_fire.ogg regenerado
+- [x] ISC-36: trouser_trumpet.ogg gerado (novo)
+- [x] ISC-37: alarm_fart.ogg gerado (novo)
+- [x] ISC-38: thunder_crack.ogg regenerado
+- [x] ISC-39: slide_whistle.ogg e squeaky_toy.ogg removidos
+- [x] ISC-40: compileJava BUILD SUCCESSFUL
+- [x] ISC-41: runClient sobe sem crash com mod carregado (log)
+- [x] ISC-42: Anti: rg por slide_cushion|toy_cushion|slide_whistle|squeaky_toy em src/ retorna vazio
+
+## Test Strategy
+
+| isc | type | check | threshold | tool |
+|-----|------|-------|-----------|------|
+| 1-2 | research | URLs + tipos listados | ≥2 fontes, ≥10 tipos | WebSearch/WebFetch output |
+| 3-11,15 | content | proposta na resposta final | todos os campos presentes | inspeção da resposta |
+| 12-14 | anti | working tree limpo pós-run | git status sem mudança em src/ | Bash git status |
+| 16 | record | entradas em ## Decisions | ≥2 decisões | Read ISA |
+
+## Features
+
+| name | satisfies | depends_on | parallelizable |
+|------|-----------|------------|----------------|
+| research-taxonomy | ISC-1,2 | — | yes |
+| evaluate-current-lineup | ISC-3,4,5 | research-taxonomy | no |
+| build-proposal | ISC-6..11,15 | evaluate-current-lineup | no |
+| (deferred) regen-sounds | — | aprovação Abe | yes |
+| (deferred) apply-renames | — | aprovação Abe | no |
+
+## Decisions
+
+- 2026-06-12: Classifier E2 honrado; ISA de projeto criado (artifarts tem identidade persistente — o ISA vive no repo).
+- 2026-06-12: Delegation floor (soft ≥1) relaxado — show-your-math: pesquisa são 2 WebSearch + 1 WebFetch inline (<60s); um agente de research adicionaria latência de spawn sem ganho de qualidade num budget E2 de 3min.
+- 2026-06-12: Curadoria — squeaky vence a colisão com toy (high_pitched_squeak é o som melhor); toy → REPLACE por siren (Alarm Fart, da taxonomia real); slide_whistle → REPLACE por trumpet (Trouser Trumpet; slide whistle é sfx de cartoon, não pum).
+- 2026-06-12: Display names migram pra taxonomia clássica anglófona (SBD, Machine Gun, Master Blaster — este último vem do subtítulo do livro "The Fart Tootorial"); registry ids mantidos onde possível.
+- 2026-06-12: Migração de save: trumpet_cushion/siren_cushion são ids NOVOS; slide_cushion/toy_cushion somem → itens viram ar em saves antigos. Aceitável: único mundo existente é o de dev. Nota registrada (ISC-14).
+
+## Changelog
+
+- conjectured: lineup gerado na criação do mod já era bom o suficiente | refuted_by: colisão squeaky×toy e slide_whistle não-pum achados na curadoria contra taxonomia real | learned: geração criativa sem fonte externa de referência produz redundância; pesquisar o cânone do domínio ANTES de nomear | criterion_now: ISC-8 (≥6/9 nomes ancorados em taxonomia reconhecível)
+
+## Verification
+
+- ISC-1: research — huffpost.com/entry/different-words-for-fart_b_3498191, wattpad.com/251970266 (Types of Farts), fodmapeveryday.com fart names, namorae.com fart nicknames ✓
+- ISC-2: research — 18 tipos extraídos do Wattpad (Alarm, Amplified, Atom Bomb, Barking Spider, Barn Owl…) + SBD/Cheek Squeak/Thunder from Down Under/Master Blaster das demais fontes ✓
+- ISC-3..11,15: content — tabela completa na resposta final (keep/replace por item, ids, displays, briefs, candidatos a regen, opções nos empates) ✓
+- ISC-12,13: anti — git status: working tree sem mudanças fora de ISA.md; nenhuma chamada ElevenLabs nesta rodada ✓
+- ISC-14: anti — nota de migração registrada em Decisions ✓
+- ISC-16: record — 5 entradas em Decisions ✓
+- ISC-17..29,42: Forge sweep — 11 arquivos; rg nomes antigos = 0 matches (re-verificado independente); compile SUCCESSFUL ✓
+- ISC-30..39: 8 MP3s ElevenLabs únicos (md5 distintos) → OGG Vorbis mono 44.1kHz via ffmpeg; slide_whistle/squeaky_toy.ogg removidos ✓
+- ISC-40: ./gradlew compileJava BUILD SUCCESSFUL ✓
+- ISC-41: runClient 18:43 — "Artifarts mod initializing", "Loaded 11 curio slots", zero Missing sound artifacts:* ✓

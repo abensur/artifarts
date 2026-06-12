@@ -30,11 +30,11 @@ public class ArtifactsItems {
     public static final DeferredItem<WhoopeeItem> RAPID_CUSHION = ITEMS.register(
         "rapid_cushion", () -> new WhoopeeItem(ArtifartsSounds.RAPID_FIRE, new Item.Properties()));
 
-    public static final DeferredItem<WhoopeeItem> SLIDE_CUSHION = ITEMS.register(
-        "slide_cushion", () -> new WhoopeeItem(ArtifartsSounds.SLIDE_WHISTLE, new Item.Properties()));
+    public static final DeferredItem<WhoopeeItem> TRUMPET_CUSHION = ITEMS.register(
+        "trumpet_cushion", () -> new WhoopeeItem(ArtifartsSounds.TROUSER_TRUMPET, new Item.Properties()));
 
-    public static final DeferredItem<WhoopeeItem> TOY_CUSHION = ITEMS.register(
-        "toy_cushion", () -> new WhoopeeItem(ArtifartsSounds.SQUEAKY_TOY, new Item.Properties()));
+    public static final DeferredItem<WhoopeeItem> SIREN_CUSHION = ITEMS.register(
+        "siren_cushion", () -> new WhoopeeItem(ArtifartsSounds.ALARM_FART, new Item.Properties()));
 
     public static final DeferredItem<WhoopeeItem> THUNDER_CUSHION = ITEMS.register(
         "thunder_cushion", () -> new WhoopeeItem(ArtifartsSounds.THUNDER_CRACK, new Item.Properties()));

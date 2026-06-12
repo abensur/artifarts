@@ -23,8 +23,8 @@ public class ArtifartsSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> HIGH_PITCHED_SQUEAK = register("high_pitched_squeak");
     public static final DeferredHolder<SoundEvent, SoundEvent> DEEP_RUMBLE = register("deep_rumble");
     public static final DeferredHolder<SoundEvent, SoundEvent> RAPID_FIRE = register("rapid_fire");
-    public static final DeferredHolder<SoundEvent, SoundEvent> SLIDE_WHISTLE = register("slide_whistle");
-    public static final DeferredHolder<SoundEvent, SoundEvent> SQUEAKY_TOY = register("squeaky_toy");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROUSER_TRUMPET = register("trouser_trumpet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ALARM_FART = register("alarm_fart");
     public static final DeferredHolder<SoundEvent, SoundEvent> THUNDER_CRACK = register("thunder_crack");
     public static final DeferredHolder<SoundEvent, SoundEvent> MASTER = register("master");
 

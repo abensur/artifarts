@@ -38,8 +38,8 @@ public class Artifarts {
                 output.accept(ArtifactsItems.SQUEAKY_CUSHION.get());
                 output.accept(ArtifactsItems.RUMBLE_CUSHION.get());
                 output.accept(ArtifactsItems.RAPID_CUSHION.get());
-                output.accept(ArtifactsItems.SLIDE_CUSHION.get());
-                output.accept(ArtifactsItems.TOY_CUSHION.get());
+                output.accept(ArtifactsItems.TRUMPET_CUSHION.get());
+                output.accept(ArtifactsItems.SIREN_CUSHION.get());
                 output.accept(ArtifactsItems.THUNDER_CUSHION.get());
                 output.accept(ArtifactsItems.MASTER_CUSHION.get());
             })

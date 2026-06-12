@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "artifarts:item/toy_cushion"
+    "layer0": "artifarts:item/siren_cushion"
   }
 }
