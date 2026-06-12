@@ -1,5 +1,5 @@
-modLoader="neoforgesl"
-loaderVersion="[21.2,)"
+modLoader="neoforged"
+loaderVersion="[21.1,)"
 license="MIT"
 
 [[mods]]
@@ -15,20 +15,20 @@ credits="Built with NeoForge 1.21.2 and inspired by the original Whoopee Cushion
 [[dependencies.artifarts]]
 modId="neoforge"
 type="required"
-versionRange="[21.2,)"
+versionRange="[21.1,)"
 ordering="BEFORE"
 side="BOTH"
 
 [[dependencies.artifarts]]
 modId="minecraft"
 type="required"
-versionRange="[1.21.2,1.22)"
+versionRange="[1.21.1,1.22)"
 ordering="BEFORE"
 side="BOTH"
 
 [[dependencies.artifarts]]
 modId="curios"
 type="required"
-versionRange="[9.1.2,)"
+versionRange="[9.5.1,)"
 ordering="BEFORE"
 side="BOTH"
