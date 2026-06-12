@@ -24,3 +24,4 @@ eclipseworkspace/
 
 # NeoGradle run directory (game instance, worlds, logs)
 runs/
+auditions/
