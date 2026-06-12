@@ -38,11 +38,17 @@ function apiKey(): string {
   throw new Error("ELEVENLABS_API_KEY não encontrada");
 }
 
+// mais recentes primeiro (números só crescem — ver nextVersion)
 function candidates(name: string): string[] {
   const dir = join(AUDITIONS, name);
   if (!existsSync(dir)) return [];
   return readdirSync(dir).filter(f => f.endsWith(".mp3")).sort((a, b) =>
-    parseInt(a.slice(1)) - parseInt(b.slice(1)));
+    parseInt(b.slice(1)) - parseInt(a.slice(1)));
+}
+
+// max+1, nunca count: apagar candidatos não pode reciclar números já usados
+function nextVersion(name: string): number {
+  return candidates(name).reduce((max, f) => Math.max(max, parseInt(f.slice(1))), 0) + 1;
 }
 
 const HTML = `<!doctype html>
@@ -178,7 +184,7 @@ Bun.serve({
       if (!prompt?.trim()) return Response.json({ error: "prompt vazio" }, { status: 400 });
       const dir = join(AUDITIONS, name);
       mkdirSync(dir, { recursive: true });
-      const start = candidates(name).length;
+      const start = nextVersion(name);
       try {
         await Promise.all(Array.from({ length: Math.min(n, 8) }, async (_, i) => {
           const res = await fetch("https://api.elevenlabs.io/v1/sound-generation", {
@@ -187,7 +193,7 @@ Bun.serve({
             body: JSON.stringify({ text: prompt, duration_seconds: dur, prompt_influence: 0.6 }),
           });
           if (!res.ok) throw new Error(`ElevenLabs HTTP ${res.status}: ${await res.text()}`);
-          await Bun.write(join(dir, `v${start + i + 1}.mp3`), await res.arrayBuffer());
+          await Bun.write(join(dir, `v${start + i}.mp3`), await res.arrayBuffer());
         }));
       } catch (e: any) {
         return Response.json({ error: e.message }, { status: 502 });
