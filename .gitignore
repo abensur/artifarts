@@ -1,0 +1,23 @@
+# Gradle
+.gradle/
+build/
+gradle-build-cache/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+*.eclipse
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Minecraft-specific
+run/
+eclipseworkspace/
+
+# Other
+*.log
