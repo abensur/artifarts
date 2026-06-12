@@ -1,5 +1,5 @@
-modLoader="neoforged"
-loaderVersion="[21.1,)"
+modLoader="javafml"
+loaderVersion="[1,)"
 license="MIT"
 
 [[mods]]
@@ -10,25 +10,25 @@ displayName="Artifarts"
 description="A humorous Minecraft mod expanding the Whoopee Cushion with 8 distinct variants and a Master Cushion combining all sounds."
 displayURL="https://github.com/abensur/artifarts"
 authors="Abe"
-credits="Built with NeoForge 1.21.2 and inspired by the original Whoopee Cushion idea"
+credits="Built with NeoForge 1.21.1 and inspired by the original Whoopee Cushion idea"
 
 [[dependencies.artifarts]]
 modId="neoforge"
 type="required"
 versionRange="[21.1,)"
-ordering="BEFORE"
+ordering="NONE"
 side="BOTH"
 
 [[dependencies.artifarts]]
 modId="minecraft"
 type="required"
 versionRange="[1.21.1,1.22)"
-ordering="BEFORE"
+ordering="NONE"
 side="BOTH"
 
 [[dependencies.artifarts]]
 modId="curios"
 type="required"
 versionRange="[9.5.1,)"
-ordering="BEFORE"
+ordering="NONE"
 side="BOTH"

@@ -2,59 +2,54 @@ package com.artifarts;
 
 import com.artifarts.item.ArtifactsItems;
 import com.artifarts.sound.ArtifartsSounds;
-import com.artifarts.curio.SeatSlotHandler;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
  * Artifarts mod main class.
  *
- * Handles registration of mod content:
- * - Items (variants of Whoopee Cushion and sounds)
- * - Sounds
- * - Curio slot handler for equipment
+ * Registers items, sound events, and the Artifarts creative tab.
+ * The Curios "seat" slot itself is data-driven: see
+ * data/artifarts/curios/slots/seat.json and data/curios/tags/item/seat.json.
  */
 @Mod(Artifarts.MOD_ID)
 public class Artifarts {
     public static final String MOD_ID = "artifarts";
     private static final Logger LOGGER = LoggerFactory.getLogger(Artifarts.class);
 
+    public static final DeferredRegister<CreativeModeTab> TABS =
+        DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ARTIFARTS_TAB =
+        TABS.register("artifarts", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.artifarts"))
+            .icon(() -> ArtifactsItems.MASTER_CUSHION.get().getDefaultInstance())
+            .displayItems((parameters, output) -> {
+                output.accept(ArtifactsItems.WET_CUSHION.get());
+                output.accept(ArtifactsItems.SILENT_CUSHION.get());
+                output.accept(ArtifactsItems.SQUEAKY_CUSHION.get());
+                output.accept(ArtifactsItems.RUMBLE_CUSHION.get());
+                output.accept(ArtifactsItems.RAPID_CUSHION.get());
+                output.accept(ArtifactsItems.SLIDE_CUSHION.get());
+                output.accept(ArtifactsItems.TOY_CUSHION.get());
+                output.accept(ArtifactsItems.THUNDER_CUSHION.get());
+                output.accept(ArtifactsItems.MASTER_CUSHION.get());
+            })
+            .build());
+
     public Artifarts(ModContainer modContainer, IEventBus modEventBus) {
         LOGGER.info("Artifarts mod initializing...");
 
-        // Register items
         ArtifactsItems.ITEMS.register(modEventBus);
-
-        // Register Curio slot handler
-        modEventBus.register(SeatSlotHandler.class);
-
-        // Register common setup event
-        modEventBus.addListener(this::commonSetup);
-
-        // Register client setup event (only on client side)
-        // Using NeoForge's side check instead of loader check
-        modEventBus.addListener(this::clientSetup);
-    }
-
-    /**
-     * Common setup - runs on both client and server.
-     * Curio slot handler registration happens in SeatSlotHandler.onCommonSetup
-     */
-    private void commonSetup(FMLCommonSetupEvent event) {
-        LOGGER.info("Artifarts common setup complete");
-    }
-
-    /**
-     * Client setup - runs only on client side
-     * Placeholder for client-only initialization
-     */
-    private void clientSetup(FMLClientSetupEvent event) {
-        LOGGER.info("Artifarts client setup complete");
-        // Future: Register client-side rendering, keybinds, etc.
+        ArtifartsSounds.SOUNDS.register(modEventBus);
+        TABS.register(modEventBus);
     }
 }

@@ -1,43 +1,35 @@
 package com.artifarts.sound;
 
 import com.artifarts.Artifarts;
-import net.minecraft.sounds.SoundEvent;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import net.minecraft.sounds.SoundEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Sound registry for Artifarts mod.
  *
- * Note: This is a simplified stub for offline compilation.
- * Full implementation requires Curios API and proper registration with NeoForge.
- *
- * Contains 9 sound events, 8 individual and 1 master:
- * - wet_fart: wet, squishy sound
- * - silent_deadly: suspiciously quiet
- * - high_pitched_squeak: shrill squeak
- * - deep_rumble: low bass rumble
- * - rapid_fire: machine-gun farts
- * - slide_whistle: descending slide
- * - squeaky_toy: toy squeaker
- * - thunder_crack: loud boom
- * - master: plays all 8 sounds in sequence (handled by event handler)
+ * Nine sound events, 8 individual cushions and 1 master:
+ * the master entry points at all 8 files in sounds.json, so the
+ * game picks a random one each time it plays.
  */
 public class ArtifartsSounds {
-    private static final Logger LOGGER = LoggerFactory.getLogger(ArtifartsSounds.class);
+    public static final DeferredRegister<SoundEvent> SOUNDS =
+        DeferredRegister.create(Registries.SOUND_EVENT, Artifarts.MOD_ID);
 
-    // Sound events - would be properly registered with DeferredRegister in full implementation
-    public static final String WET_FART_ID = "artifarts:wet_fart";
-    public static final String SILENT_DEADLY_ID = "artifarts:silent_deadly";
-    public static final String HIGH_PITCHED_SQUEAK_ID = "artifarts:high_pitched_squeak";
-    public static final String DEEP_RUMBLE_ID = "artifarts:deep_rumble";
-    public static final String RAPID_FIRE_ID = "artifarts:rapid_fire";
-    public static final String SLIDE_WHISTLE_ID = "artifarts:slide_whistle";
-    public static final String SQUEAKY_TOY_ID = "artifarts:squeaky_toy";
-    public static final String THUNDER_CRACK_ID = "artifarts:thunder_crack";
-    public static final String MASTER_ID = "artifarts:master";
+    public static final DeferredHolder<SoundEvent, SoundEvent> WET_FART = register("wet_fart");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SILENT_DEADLY = register("silent_deadly");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HIGH_PITCHED_SQUEAK = register("high_pitched_squeak");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DEEP_RUMBLE = register("deep_rumble");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RAPID_FIRE = register("rapid_fire");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLIDE_WHISTLE = register("slide_whistle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SQUEAKY_TOY = register("squeaky_toy");
+    public static final DeferredHolder<SoundEvent, SoundEvent> THUNDER_CRACK = register("thunder_crack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MASTER = register("master");
 
-    public ArtifartsSounds() {
-        LOGGER.info("ArtifartsSounds initialized - stub mode");
+    private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
+        return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(
+            ResourceLocation.fromNamespaceAndPath(Artifarts.MOD_ID, name)));
     }
 }

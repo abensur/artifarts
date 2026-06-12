@@ -1,34 +1,34 @@
 package com.artifarts.item;
 
+import java.util.function.Supplier;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.Item;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import net.minecraft.world.item.ItemStack;
+import top.theillusivec4.curios.api.SlotContext;
+import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 /**
- * WhoopeeItem represents a Whoopee Cushion variant.
+ * A Whoopee Cushion variant, equippable in the Curios "seat" slot.
  *
- * Each variant has:
- * - A unique name (e.g., "wet_cushion")
- * - A sound ID (e.g., "artifarts:wet_fart") used by the sound handler
- *
- * When equipped via Curios mod, it triggers sound events.
+ * Each variant carries its own fart SoundEvent, played when the
+ * cushion is equipped. Curios picks the item up automatically because
+ * it implements ICurioItem; the "seat" slot accepts it via the
+ * curios:seat item tag.
  */
-public class WhoopeeItem extends Item {
-    private static final Logger LOGGER = LoggerFactory.getLogger(WhoopeeItem.class);
-    private final String soundId;
+public class WhoopeeItem extends Item implements ICurioItem {
+    private final Supplier<SoundEvent> sound;
 
-    public WhoopeeItem(String soundId, Item.Properties properties) {
+    public WhoopeeItem(Supplier<SoundEvent> sound, Item.Properties properties) {
         super(properties);
-        this.soundId = soundId;
+        this.sound = sound;
     }
 
-    /**
-     * Gets the sound ID for this cushion variant.
-     * Used by the sound handler to play the correct sound.
-     *
-     * @return the Minecraft sound ID (e.g., "artifarts:wet_fart")
-     */
-    public String getSoundId() {
-        return soundId;
+    public SoundEvent getSound() {
+        return sound.get();
+    }
+
+    @Override
+    public boolean canEquipFromUse(SlotContext slotContext, ItemStack stack) {
+        return true;
     }
 }

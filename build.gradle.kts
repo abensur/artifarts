@@ -1,6 +1,6 @@
 plugins {
     id("java")
-    id("net.neoforged.gradle.userdev") version "7.0.106"
+    id("net.neoforged.gradle.userdev") version "7.1.37"
 }
 
 base {
@@ -16,6 +16,17 @@ java {
 
 minecraft {
     accessTransformers.file("src/main/resources/META-INF/accesstransformer.cfg")
+}
+
+runs {
+    create("client") {
+        modSource(project.sourceSets.getByName("main"))
+        systemProperty("forge.logging.console.level", "info")
+    }
+    create("server") {
+        modSource(project.sourceSets.getByName("main"))
+        programArgument("--nogui")
+    }
 }
 
 repositories {
@@ -43,9 +54,9 @@ repositories {
 dependencies {
     implementation("net.neoforged:neoforge:${project.properties["neoforge_version"]}")
 
-    // Curios API for custom equipment slots - disabled for offline builds
-    // At runtime, Curios mod must be present as a dependency
-    // compileOnly("top.theillusivec4.curios:curios-neoforge:${project.properties["curios_version"]}")
+    // Curios API for custom equipment slots
+    compileOnly("top.theillusivec4.curios:curios-neoforge:${project.properties["curios_version"]}")
+    runtimeOnly("top.theillusivec4.curios:curios-neoforge:${project.properties["curios_version"]}")
 }
 
 tasks.withType<JavaCompile> {

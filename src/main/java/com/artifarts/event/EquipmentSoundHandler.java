@@ -1,23 +1,36 @@
 package com.artifarts.event;
 
 import com.artifarts.Artifarts;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import com.artifarts.item.WhoopeeItem;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import top.theillusivec4.curios.api.event.CurioChangeEvent;
 
 /**
- * Sound Playback Handler for Artifarts mod.
+ * Plays each cushion's fart when it lands in the "seat" slot.
  *
- * Placeholder for Curios API integration.
- * When Curios mod is available at runtime, this handler will:
- * - Listen to LivingTickEvent on the client side
- * - Play sounds when cushions are equipped in the "seat" slot via Curios API
- * - Handle master cushion by playing all 8 sounds sequentially
- *
- * For now, this is a stub to allow offline compilation.
+ * CurioChangeEvent fires server-side on any slot change (GUI drag,
+ * right-click equip, commands), so every equip path farts exactly once.
  */
+@EventBusSubscriber(modid = Artifarts.MOD_ID)
 public class EquipmentSoundHandler {
-    private static final Logger LOGGER = LoggerFactory.getLogger(EquipmentSoundHandler.class);
 
-    // Note: Full implementation requires Curios API at runtime
-    // This stub allows the mod to compile without the Curios dependency
+    @SubscribeEvent
+    public static void onCurioChange(CurioChangeEvent event) {
+        if (!"seat".equals(event.getIdentifier())) {
+            return;
+        }
+        ItemStack to = event.getTo();
+        if (!(to.getItem() instanceof WhoopeeItem cushion) || ItemStack.isSameItem(to, event.getFrom())) {
+            return;
+        }
+        LivingEntity entity = event.getEntity();
+        if (!entity.level().isClientSide()) {
+            entity.level().playSound(null, entity.blockPosition(), cushion.getSound(),
+                SoundSource.PLAYERS, 1.0f, 1.0f);
+        }
+    }
 }
