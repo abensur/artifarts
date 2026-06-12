@@ -82,6 +82,13 @@ Proposta consolidada de 8+1 cushions — cada uma com registry id, display name 
 - [x] ISC-41: runClient sobe sem crash com mod carregado (log)
 - [x] ISC-42: Anti: rg por slide_cushion|toy_cushion|slide_whistle|squeaky_toy em src/ retorna vazio
 
+### Ciclo 3 — iteração de sons (2026-06-12)
+
+- [x] ISC-43: en_us.json siren_cushion = "The Alarm"
+- [x] ISC-44: soundgen gen produz mp3 real em auditions/ (testado, 1 geração)
+- [x] ISC-45: soundgen install converte pra OGG mono 44.1kHz no path do mod (testado, original restaurado)
+- [x] ISC-46: ferramenta commitada (6b7113a); auditions/ no .gitignore
+
 ## Test Strategy
 
 | isc | type | check | threshold | tool |
