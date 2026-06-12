@@ -68,7 +68,7 @@ if (cmd === "gen") {
   if (!existsSync(src)) { console.error(`arquivo não existe: ${src}`); process.exit(1); }
   if (!VALID.includes(name)) { console.error(`nome inválido: ${name}\nválidos: ${VALID.join(" ")}`); process.exit(1); }
   const dest = join(MOD_SOUNDS, `${name}.ogg`);
-  await $`ffmpeg -y -loglevel error -i ${src} -c:a libvorbis -q:a 4 -ar 44100 -ac 1 ${dest}`;
+  await $`ffmpeg -y -loglevel error -i ${src} -af ${"loudnorm=I=-18:TP=-2:LRA=7"} -c:a libvorbis -q:a 4 -ar 44100 -ac 1 ${dest}`;
   console.log(`✓ instalado: ${dest}`);
   console.log("teste no jogo: ./gradlew runClient (ou F3+T se o jogo já estiver aberto)");
 } else {

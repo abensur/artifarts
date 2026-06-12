@@ -17,15 +17,17 @@ const MOD_SOUNDS = join(ROOT, "src/main/resources/assets/artifarts/sounds/artifa
 const AUDITIONS = join(ROOT, "auditions");
 const PORT = 7777;
 
+// estilo cartoon whoopee cushion: "cartoon", "whoopee cushion", "toot" e "comedic"
+// puxam o timbre cômico; durações curtas = punchline
 const SOUNDS: Record<string, { display: string; prompt: string; dur: number }> = {
-  wet_fart:            { display: "The Wet One",            prompt: "A single wet squelchy fart, bubbly and juicy, gross comedic blast with liquid gurgle texture", dur: 1.8 },
-  silent_deadly:       { display: "Silent But Deadly",      prompt: "A long faint hissing fart, very quiet soft air leak slowly escaping, barely audible, sneaky and sustained", dur: 3.0 },
-  high_pitched_squeak: { display: "The Cheek Squeak",       prompt: "Two quick high-pitched squeaky farts, like a pinched balloon neck squeal, short comedic chirps", dur: 1.5 },
-  deep_rumble:         { display: "Thunder from Down Under", prompt: "A long deep rumbling fart, powerful sub-bass roll like distant thunder vibrating a wooden chair", dur: 2.5 },
-  rapid_fire:          { display: "The Machine Gun",        prompt: "A rapid machine-gun fart burst, seven fast staccato dry fart pops in quick succession, percussive", dur: 2.2 },
-  trouser_trumpet:     { display: "The Trouser Trumpet",    prompt: "A brassy trumpet-like fart, sustained honking brass note with flapping buzzy timbre, comedic fanfare", dur: 2.0 },
-  alarm_fart:          { display: "The Alarm",              prompt: "A siren-like fart, high pitched tone wavering up and down like an alarm whistle, oscillating, ending abruptly", dur: 2.2 },
-  thunder_crack:       { display: "The Hindenburg",         prompt: "A massive explosive thunderclap fart, single huge boom with deep echo and rumbling decay tail", dur: 2.5 },
+  wet_fart:            { display: "The Wet One",            prompt: "Cartoon whoopee cushion fart, wet sputtering raspberry, comedic pbbbt with bubbly flutter", dur: 1.2 },
+  silent_deadly:       { display: "Silent But Deadly",      prompt: "Soft sneaky air slowly leaking from a whoopee cushion, faint comedic hiss deflating, quiet", dur: 2.5 },
+  high_pitched_squeak: { display: "The Cheek Squeak",       prompt: "Tiny squeaky cartoon fart, high pitched rubber balloon squeak, two short comic toots", dur: 1.0 },
+  deep_rumble:         { display: "Thunder from Down Under", prompt: "Deep bassy cartoon fart, long flappy low rumble like a tuba blat, comedic", dur: 2.0 },
+  rapid_fire:          { display: "The Machine Gun",        prompt: "Cartoon machine gun fart, fast sequence of short comedic toots, rhythmic pop pop pop", dur: 1.8 },
+  trouser_trumpet:     { display: "The Trouser Trumpet",    prompt: "Comedic brass trumpet blat fart, honking bratty fanfare, cartoon style, punchy", dur: 1.5 },
+  alarm_fart:          { display: "The Alarm",              prompt: "Cartoon siren fart, squeaky pitch rising and falling like an alarm, comical wail, abrupt stop", dur: 1.8 },
+  thunder_crack:       { display: "The Hindenburg",         prompt: "Huge cartoon explosion fart, big comedic boom with raspberry flutter and short echo", dur: 2.0 },
 };
 
 function apiKey(): string {
@@ -218,7 +220,8 @@ Bun.serve({
       const src = join(AUDITIONS, name, file);
       if (!existsSync(src)) return Response.json({ error: "candidato não existe" }, { status: 404 });
       const dest = join(MOD_SOUNDS, `${name}.ogg`);
-      await $`ffmpeg -y -loglevel error -i ${src} -c:a libvorbis -q:a 4 -ar 44100 -ac 1 ${dest}`;
+      // loudnorm: ElevenLabs entrega ~-12 LUFS com picos clipando; jogo pede ~-18
+      await $`ffmpeg -y -loglevel error -i ${src} -af ${"loudnorm=I=-18:TP=-2:LRA=7"} -c:a libvorbis -q:a 4 -ar 44100 -ac 1 ${dest}`;
       return Response.json({ ok: true });
     }
 
