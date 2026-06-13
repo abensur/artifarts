@@ -205,3 +205,9 @@ Mapa de verdade (OLD id | OLD sound/ogg → NEW id | NEW base | label | subtitle
 - 2026-06-13: neoforge.mods.toml — descrição atualizada pra refletir o real (sneak trigger, Allthefartium); declarada dependência OPCIONAL em artifacts. gradle.properties idem.
 - 2026-06-13: Branding gerado via ImageMagick a partir das texturas reais (pixel-crisp, -filter point): icon.png 512×512 (allthefartium em gradiente roxo) + lineup.png 360×360 (grade 3×3 dos 9). Autêntico ao pixel art do mod, sem IA.
 - 2026-06-13: Docs de publicação: LICENSE (MIT, © Abe), README.md (repo), PUBLISHING.md (textos prontos CurseForge/Modrinth, summary/descrição/deps obrigatórias=Curios opcionais=Artifacts, categorias, checklist). build SUCCESSFUL → Artifarts.jar 127k.
+
+## Decisions — Ciclo 14 (4 passos pós-mod)
+
+- 2026-06-13: #1 Crossover Artifacts testado — adicionado Artifacts 13.2.1 (Modrinth maven) como runtimeOnly (dev-only, fora do jar). runClient: 1299→1310 recipes sem erro de parse, 12 curio slots, `artifacts:whoopee_cushion` resolve → as 8 receitas gateadas ativam corretamente quando Artifacts presente. VERIFICADO.
+- 2026-06-13: #3 GitHub — auto-mode classifier bloqueou repo PÚBLICO (aprovação vaga p/ ação irreversível, correto). Perguntei explicitamente; Abe escolheu PRIVADO. Criado github.com/abensur/artifarts (privado, branch main, push ok), topics minecraft/minecraft-mod/neoforge/curios. Scan de segurança pré-push limpo (sem key/paths/dados pessoais).
+- 2026-06-13: #2 (testar jar em instância real) e #4 (publicar CurseForge/Modrinth) = handoff pro Abe — exigem launcher gráfico e contas/credenciais das plataformas. Tudo preparado: Artifarts.jar, icon.png, lineup.png, PUBLISHING.md.
