@@ -8,6 +8,8 @@
   "item.artifarts.alarm_cushion": "Alarm",
   "item.artifarts.booty_cushion": "Booty Bomb",
   "item.artifarts.allthefartium_cushion": "Allthefartium",
+  "attribute.name.artifarts.flatulence": "Flatulence",
+  "tooltip.artifarts.increases_flatulence": "Increases the wearer's flatulence",
   "curios.identifier.seat": "Seat",
   "itemGroup.artifarts": "Artifarts",
   "subtitles.artifarts.wet": "Wet One fart",

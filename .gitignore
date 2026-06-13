@@ -25,3 +25,6 @@ eclipseworkspace/
 # NeoGradle run directory (game instance, worlds, logs)
 runs/
 auditions/
+
+# Curios dev-runtime mixin configs (unpacked at build)
+curios*.mixins.json

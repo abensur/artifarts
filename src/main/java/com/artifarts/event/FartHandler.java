@@ -1,6 +1,7 @@
 package com.artifarts.event;
 
 import com.artifarts.Artifarts;
+import com.artifarts.attribute.ArtifartsAttributes;
 import com.artifarts.item.WhoopeeItem;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
@@ -15,13 +16,12 @@ import top.theillusivec4.curios.api.CuriosApi;
  * one carried by whatever cushion sits in the "seat" Curio slot.
  *
  * Faithful to Artifacts: fires on the not-sneaking → sneaking transition
- * (not while held), server-side only, with a randomized pitch. Artifacts
- * uses a 0.12 chance; bumped here since farting IS the whole point.
+ * (not while held), server-side only, with a randomized pitch. The chance
+ * comes from the equipped cushion's Flatulence attribute value.
  */
 @EventBusSubscriber(modid = Artifarts.MOD_ID)
 public class FartHandler {
 
-    private static final double FART_CHANCE = 0.20;
     private static final String WAS_SNEAKING = "artifarts:was_sneaking";
 
     @SubscribeEvent
@@ -35,11 +35,12 @@ public class FartHandler {
         boolean wasSneaking = player.getPersistentData().getBoolean(WAS_SNEAKING);
         player.getPersistentData().putBoolean(WAS_SNEAKING, sneaking);
 
-        // only on the press transition, then roll the dice
+        // only on the press transition, then roll against the Flatulence attribute
         if (!sneaking || wasSneaking) {
             return;
         }
-        if (player.getRandom().nextDouble() >= FART_CHANCE) {
+        double chance = player.getAttributeValue(ArtifartsAttributes.FLATULENCE);
+        if (chance <= 0.0 || player.getRandom().nextDouble() >= chance) {
             return;
         }
 

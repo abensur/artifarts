@@ -1,5 +1,7 @@
 package com.artifarts;
 
+import com.artifarts.attribute.ArtifartsAttributes;
+import com.artifarts.event.AttributeHandler;
 import com.artifarts.item.ArtifactsItems;
 import com.artifarts.sound.ArtifartsSounds;
 import net.minecraft.core.registries.Registries;
@@ -50,6 +52,9 @@ public class Artifarts {
 
         ArtifactsItems.ITEMS.register(modEventBus);
         ArtifartsSounds.SOUNDS.register(modEventBus);
+        ArtifartsAttributes.ATTRIBUTES.register(modEventBus);
         TABS.register(modEventBus);
+
+        modEventBus.addListener(AttributeHandler::onAttributeModification);
     }
 }
