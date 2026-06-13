@@ -39,6 +39,9 @@ public class WhoopeeItem extends Item implements ICurioItem {
     private static final ResourceLocation FLATULENCE_MODIFIER_ID =
         ResourceLocation.fromNamespaceAndPath(Artifarts.MOD_ID, "flatulence_seat");
 
+    private static final java.text.DecimalFormat FLATULENCE_FORMAT =
+        new java.text.DecimalFormat("#.##", java.text.DecimalFormatSymbols.getInstance(java.util.Locale.ROOT));
+
     private final Supplier<SoundEvent> sound;
     private final double flatulence;
     private final ChatFormatting nameColor;
@@ -56,13 +59,17 @@ public class WhoopeeItem extends Item implements ICurioItem {
      * so the tooltip line and the equipped effect are present on EVERY stack.
      */
     public static WhoopeeItem create(Supplier<SoundEvent> sound, double flatulence, ChatFormatting nameColor) {
+        // withTooltip(false): Curios renders its modifier header in GOLD; we suppress
+        // that and draw a gray "When equipped:" + blue value ourselves (see appendHoverText),
+        // matching the Artifacts tooltip. The modifier still applies on equip.
         Item.Properties properties = new Item.Properties().component(
             CuriosRegistry.CURIO_ATTRIBUTE_MODIFIERS.get(),
             CurioAttributeModifiers.builder()
                 .add(ArtifartsAttributes.FLATULENCE,
                     new AttributeModifier(FLATULENCE_MODIFIER_ID, flatulence, AttributeModifier.Operation.ADD_VALUE),
                     "seat")
-                .build());
+                .build()
+                .withTooltip(false));
         return new WhoopeeItem(sound, flatulence, nameColor, properties);
     }
 
@@ -102,6 +109,13 @@ public class WhoopeeItem extends Item implements ICurioItem {
                                 TooltipFlag flag) {
         tooltip.add(Component.translatable("tooltip.artifarts.increases_flatulence")
             .withStyle(ChatFormatting.GRAY));
+        // Vanilla/Artifacts-style attribute block: gray "When equipped:" header, blue value.
+        tooltip.add(Component.empty());
+        tooltip.add(Component.translatable("curios.modifiers.seat").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("attribute.modifier.plus.0",
+                FLATULENCE_FORMAT.format(flatulence),
+                Component.translatable(ArtifartsAttributes.FLATULENCE.value().getDescriptionId()))
+            .withStyle(ChatFormatting.BLUE));
         super.appendHoverText(stack, context, tooltip, flag);
     }
 }
