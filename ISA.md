@@ -2,8 +2,8 @@
 project: artifarts
 task: Aplicar renames aprovados + regenerar 8 sons no ElevenLabs
 effort: E3
-phase: execute
-progress: 68/83
+phase: complete
+progress: 83/83
 mode: algorithm
 started: 2026-06-12T17:30:00-03:00
 updated: 2026-06-12T17:50:00-03:00
@@ -107,21 +107,21 @@ Mapa de verdade (OLD id | OLD sound/ogg → NEW id | NEW base | label | subtitle
 
 **COLISÃO:** `thunder_cushion` é OLD#8→hindenburg E NEW#4←rumble. Renomear `thunder→hindenburg` ANTES de `rumble→thunder`. Por isso: full-file rewrite + git mv ordenado, NUNCA sed global em `thunder`/`rumble`.
 
-- [ ] ISC-69: ArtifactsItems.java — 9 itens com novos ids + field names + sound refs
-- [ ] ISC-70: ArtifartsSounds.java — 9 sound events por base name
-- [ ] ISC-71: Artifarts.java — creative tab com 9 refs novas
-- [ ] ISC-72: sounds.json — 9 keys = base; allthefartium lista os 8 .ogg base
-- [ ] ISC-73: en_us.json — 9 labels novos + 9 subtitle keys normalizadas (subtitles.artifarts.<base>)
-- [ ] ISC-74: 8 .ogg renomeados pra <base>.ogg (sem colisão de sobrescrita)
-- [ ] ISC-75: 9 .png item renomeados pra <newid>.png (thunder→hindenburg antes de rumble→thunder)
-- [ ] ISC-76: 9 models renomeados + texture ref interna = artifarts:item/<newid>
-- [ ] ISC-77: curios tag seat.json com os 9 ids novos
-- [ ] ISC-78: recipe renomeada allthefartium_cushion.json, 8 ingredientes + result novos
-- [ ] ISC-79: compileJava BUILD SUCCESSFUL
-- [ ] ISC-80: runClient sobe, 11 curio slots, zero "Missing sound for event: artifarts"
-- [ ] ISC-81: Anti: rg por nomes antigos (silent_cushion|rumble_cushion|rapid_cushion|siren_cushion|master_cushion|wet_fart|silent_deadly|high_pitched_squeak|deep_rumble|rapid_fire|trouser_trumpet|alarm_fart|thunder_crack|"master") em src/ retorna vazio
-- [ ] ISC-82: Anti: nenhum .png/.ogg perdido na colisão (9 png + 8 ogg + 9 models contados)
-- [ ] ISC-83: Anti: nenhum arquivo com nome OLD sobrevive (ls não mostra rumble_cushion/siren_cushion/etc)
+- [x] ISC-69: ArtifactsItems.java — 9 itens com novos ids + field names + sound refs
+- [x] ISC-70: ArtifartsSounds.java — 9 sound events por base name
+- [x] ISC-71: Artifarts.java — creative tab com 9 refs novas
+- [x] ISC-72: sounds.json — 9 keys = base; allthefartium lista os 8 .ogg base
+- [x] ISC-73: en_us.json — 9 labels novos + 9 subtitle keys normalizadas (subtitles.artifarts.<base>)
+- [x] ISC-74: 8 .ogg renomeados pra <base>.ogg (sem colisão de sobrescrita)
+- [x] ISC-75: 9 .png item renomeados pra <newid>.png (thunder→hindenburg antes de rumble→thunder)
+- [x] ISC-76: 9 models renomeados + texture ref interna = artifarts:item/<newid>
+- [x] ISC-77: curios tag seat.json com os 9 ids novos
+- [x] ISC-78: recipe renomeada allthefartium_cushion.json, 8 ingredientes + result novos
+- [x] ISC-79: compileJava BUILD SUCCESSFUL
+- [x] ISC-80: runClient sobe, 11 curio slots, zero "Missing sound for event: artifarts"
+- [x] ISC-81: Anti: rg por nomes antigos (silent_cushion|rumble_cushion|rapid_cushion|siren_cushion|master_cushion|wet_fart|silent_deadly|high_pitched_squeak|deep_rumble|rapid_fire|trouser_trumpet|alarm_fart|thunder_crack|"master") em src/ retorna vazio
+- [x] ISC-82: Anti: nenhum .png/.ogg perdido na colisão (9 png + 8 ogg + 9 models contados)
+- [x] ISC-83: Anti: nenhum arquivo com nome OLD sobrevive (ls não mostra rumble_cushion/siren_cushion/etc)
 
 ## Test Strategy
 
@@ -166,3 +166,18 @@ Mapa de verdade (OLD id | OLD sound/ogg → NEW id | NEW base | label | subtitle
 - ISC-30..39: 8 MP3s ElevenLabs únicos (md5 distintos) → OGG Vorbis mono 44.1kHz via ffmpeg; slide_whistle/squeaky_toy.ogg removidos ✓
 - ISC-40: ./gradlew compileJava BUILD SUCCESSFUL ✓
 - ISC-41: runClient 18:43 — "Artifarts mod initializing", "Loaded 11 curio slots", zero Missing sound artifacts:* ✓
+
+## Verification — Ciclo 9
+
+- ISC-69..78: Forge sweep + verificação independente (re-rodei os 3 gates): rg nomes antigos=0 em src/ e tools/; 8 ogg + 9 png + 9 models com basenames exatos; cada model layer0 = artifarts:item/<próprio id>.
+- ISC-79: ./gradlew compileJava BUILD SUCCESSFUL.
+- ISC-80: runClient 23:43 — "Artifarts mod initializing", "Loaded 11 curio slots", "Dev joined the game", zero "Missing sound for event: artifarts" no log.
+- ISC-81/83 (Anti): rg + fd por 13 tokens antigos em src/main/resources/ e tools/ = vazio; nenhum filename antigo.
+- ISC-82 (Anti): colisão thunder↔hindenburg sem perda — 9 png + 9 models + 8 ogg contados.
+- Advisor (Rule 2): consultado antes de done; flags resolvidos — 8/9 ogg é by-design (allthefartium agrega os 8 via sounds.json), sem loot/advancements, seat tag com 9 ids, resources coberto.
+
+## Decisions — Ciclo 9
+
+- 2026-06-12: Esquema final <base>_cushion / sound <base> / <base>.ogg / subtitles.artifarts.<base>. Bases: wet ninja squeaky thunder smg trumpet alarm hindenburg allthefartium.
+- 2026-06-12: Backward-compat — rename de registry id QUEBRA cushions em mundos salvos (viram ar). Assumido aceitável: mod NÃO-RELEASED, só existe o mundo de dev. Sem MissingMappingsEvent. Se publicar depois, adicionar remap old→new.
+- 2026-06-12: Escopo — Forge sinalizou que soundgen.ts/soundlab.ts (fora de src/) tinham nomes antigos; incluídos no rename pois "troca em tudo" os abrange e o SoundLab é usado pra iterar. auditions/ (gitignored, candidatos antigos) NÃO migrado — pastas com nome velho ficam órfãs mas inofensivas.
