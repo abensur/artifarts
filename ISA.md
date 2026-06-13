@@ -222,3 +222,11 @@ Mapa de verdade (OLD id | OLD sound/ogg → NEW id | NEW base | label | subtitle
 
 - 2026-06-13: Forge usou getDefaultInstance()+CuriosApi.addModifier (só cobre criativo/getDefaultInstance; item CRAFTADO via new ItemStack não carregava o component → tooltip "When equipped" faltaria). Corrigido: modifier vira DEFAULT data component via Item.Properties().component(CuriosRegistry.CURIO_ATTRIBUTE_MODIFIERS.get(), ...) — vale em todo stack (craftado, criativo, /give). Removidos os overrides getDefaultInstance/getAttributeModifiers. Nota: CuriosRegistry é pacote common (interno) — não há acessor no api; aceitável pinado no Curios 9.5.1.
 - 2026-06-13: Comportamentos adicionados (pedido do Abe): som ao equipar (EquipmentSoundHandler/CurioChangeEvent) + pum handheld no right-click (WhoopeeItem.use()); canEquipFromUse=false (equipar = arrastar). Verificado: compileJava OK, runClient 12 curio slots sem crash de registro. Tooltip/sons = confirmação visual in-game do Abe.
+
+## Verification — Ciclo 15 (final, confirmado por Abe in-game)
+
+- Tooltip: nome cyan (AQUA; allthefartium LIGHT_PURPLE), "Slot: Seat" (Curios auto), descrição cinza, ÚNICO "When equipped: +0.XX Flatulence" cinza+azul. Confirmado visualmente.
+- Causa raiz do dourado/duplicado: Curios ClientEventHandler renderiza qualquer modifier de getAttributeModifiers em GOLD, ignorando showInTooltip. Resolvido removendo o atributo/modifier do Curios; FartHandler lê cushion.getFlatulence() direto; tooltip desenhado à mão em cinza.
+- Comportamentos confirmados: pum no sneak (chance = flatulence), som ao equipar (CurioChangeEvent), pum handheld no right-click; equipar = arrastar (canEquipFromUse=false).
+- Itens não-stackáveis (stacksTo 1), confirmado in-game.
+- Curios.modifiers.seat + attribute.name.artifarts.flatulence + tooltip.artifarts.increases_flatulence no lang.
