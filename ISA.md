@@ -191,3 +191,10 @@ Mapa de verdade (OLD id | OLD sound/ogg → NEW id | NEW base | label | subtitle
 - 2026-06-13: Gatilho do som mudou de EQUIPAR (CurioChangeEvent) → SNEAK-PRESS, igual o Whoopee Cushion do Artifacts. Pesquisei a fonte real (ochotonida/artifacts, branch 1.21.1, mixin/attribute/flatulence/EntityMixin.java): hook em setShiftKeyDown na transição not→down, server-side, chance = atributo FLATULENCE (0.12 default), playSound com pitch 0.9+rand*0.2 + gameEvent FART.
 - 2026-06-13: Implementação sem mixin — FartHandler escuta PlayerTickEvent.Post, detecta transição via player.isShiftKeyDown() vs flag em getPersistentData("artifarts:was_sneaking"), consulta CuriosApi.findCurios("seat"), toca o som do cushion equipado. Chance 0.20 (acima dos 0.12 do Artifacts; é mod de comédia). Removido EquipmentSoundHandler.
 - 2026-06-13: gameEvent(FART) do Artifacts (vibração p/ sculk sensor) NÃO replicado — fora de escopo; só o som importa aqui.
+
+## Decisions — Ciclo 12 (crafting recipes)
+
+- 2026-06-13: Cada cushion tem 2 receitas shapeless: base + 1 item temático. Base = artifacts:whoopee_cushion (com Artifacts) OU leather+wind_charge (alternativa). Variantes Artifacts gateadas por neoforge:mod_loaded(artifacts) — sem o mod, não carregam (zero erro), só vale a alternativa.
+- 2026-06-13: Itens temáticos — wet=water_bucket (balde volta via crafting remainder vanilla), ninja=phantom_membrane, squeaky=piston, thunder=lightning_rod, smg=repeater, trumpet=note_block (bell/goat_horn descartados: não-craftáveis), alarm=clock, booty=tnt.
+- 2026-06-13: Allthefartium reescrita: shapeless dos 8 cushions, diamante REMOVIDO (era shaped 3x3+diamante).
+- 2026-06-13: Verificação — "Loaded 1299 recipes" sem erro/warn de parse; 9 receitas nossas carregam no dev (8 alt + master), 8 Artifacts gateadas fora. Teste de craft in-game é do Abe; variantes Artifacts não testáveis no dev (sem o mod).
