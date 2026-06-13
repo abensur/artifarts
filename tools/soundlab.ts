@@ -20,14 +20,14 @@ const PORT = 7777;
 // estilo cartoon whoopee cushion: "cartoon", "whoopee cushion", "toot" e "comedic"
 // puxam o timbre cômico; durações curtas = punchline
 const SOUNDS: Record<string, { display: string; prompt: string; dur: number }> = {
-  wet_fart:            { display: "The Wet One",            prompt: "Cartoon whoopee cushion fart, wet sputtering raspberry, comedic pbbbt with bubbly flutter", dur: 1.2 },
-  silent_deadly:       { display: "Silent But Deadly",      prompt: "Soft sneaky air slowly leaking from a whoopee cushion, faint comedic hiss deflating, quiet", dur: 2.5 },
-  high_pitched_squeak: { display: "The Cheek Squeak",       prompt: "Tiny squeaky cartoon fart, high pitched rubber balloon squeak, two short comic toots", dur: 1.0 },
-  deep_rumble:         { display: "Thunder from Down Under", prompt: "Deep bassy cartoon fart, long flappy low rumble like a tuba blat, comedic", dur: 2.0 },
-  rapid_fire:          { display: "The Machine Gun",        prompt: "Cartoon machine gun fart, fast sequence of short comedic toots, rhythmic pop pop pop", dur: 1.8 },
-  trouser_trumpet:     { display: "The Trouser Trumpet",    prompt: "Comedic brass trumpet blat fart, honking bratty fanfare, cartoon style, punchy", dur: 1.5 },
-  alarm_fart:          { display: "The Alarm",              prompt: "Cartoon siren fart, squeaky pitch rising and falling like an alarm, comical wail, abrupt stop", dur: 1.8 },
-  thunder_crack:       { display: "The Hindenburg",         prompt: "Huge cartoon explosion fart, big comedic boom with raspberry flutter and short echo", dur: 2.0 },
+  wet:        { display: "Wet One",                 prompt: "Cartoon whoopee cushion fart, wet sputtering raspberry, comedic pbbbt with bubbly flutter", dur: 1.2 },
+  ninja:      { display: "Silent but Deadly",       prompt: "Soft sneaky air slowly leaking from a whoopee cushion, faint comedic hiss deflating, quiet", dur: 2.5 },
+  squeaky:    { display: "Cheek Squeak",            prompt: "Tiny squeaky cartoon fart, high pitched rubber balloon squeak, two short comic toots", dur: 1.0 },
+  thunder:    { display: "Thunder from Down Under", prompt: "Deep bassy cartoon fart, long flappy low rumble like a tuba blat, comedic", dur: 2.0 },
+  smg:        { display: "Machine Gun",             prompt: "Cartoon machine gun fart, fast sequence of short comedic toots, rhythmic pop pop pop", dur: 1.8 },
+  trumpet:    { display: "Trouser Trumpet",         prompt: "Comedic brass trumpet blat fart, honking bratty fanfare, cartoon style, punchy", dur: 1.5 },
+  alarm:      { display: "Alarm",                   prompt: "Cartoon siren fart, squeaky pitch rising and falling like an alarm, comical wail, abrupt stop", dur: 1.8 },
+  hindenburg: { display: "Hindenburg",              prompt: "Huge cartoon explosion fart, big comedic boom with raspberry flutter and short echo", dur: 2.0 },
 };
 
 function apiKey(): string {

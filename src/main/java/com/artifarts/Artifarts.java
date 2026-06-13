@@ -31,17 +31,17 @@ public class Artifarts {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ARTIFARTS_TAB =
         TABS.register("artifarts", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.artifarts"))
-            .icon(() -> ArtifactsItems.MASTER_CUSHION.get().getDefaultInstance())
+            .icon(() -> ArtifactsItems.ALLTHEFARTIUM_CUSHION.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(ArtifactsItems.WET_CUSHION.get());
-                output.accept(ArtifactsItems.SILENT_CUSHION.get());
+                output.accept(ArtifactsItems.NINJA_CUSHION.get());
                 output.accept(ArtifactsItems.SQUEAKY_CUSHION.get());
-                output.accept(ArtifactsItems.RUMBLE_CUSHION.get());
-                output.accept(ArtifactsItems.RAPID_CUSHION.get());
-                output.accept(ArtifactsItems.TRUMPET_CUSHION.get());
-                output.accept(ArtifactsItems.SIREN_CUSHION.get());
                 output.accept(ArtifactsItems.THUNDER_CUSHION.get());
-                output.accept(ArtifactsItems.MASTER_CUSHION.get());
+                output.accept(ArtifactsItems.SMG_CUSHION.get());
+                output.accept(ArtifactsItems.TRUMPET_CUSHION.get());
+                output.accept(ArtifactsItems.ALARM_CUSHION.get());
+                output.accept(ArtifactsItems.HINDENBURG_CUSHION.get());
+                output.accept(ArtifactsItems.ALLTHEFARTIUM_CUSHION.get());
             })
             .build());
 

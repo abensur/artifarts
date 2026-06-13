@@ -2,12 +2,12 @@
 project: artifarts
 task: Aplicar renames aprovados + regenerar 8 sons no ElevenLabs
 effort: E3
-phase: complete
-progress: 42/42
+phase: execute
+progress: 68/83
 mode: algorithm
 started: 2026-06-12T17:30:00-03:00
 updated: 2026-06-12T17:50:00-03:00
-iteration: 2
+iteration: 3
 ---
 
 # ISA — Artifarts
@@ -88,6 +88,40 @@ Proposta consolidada de 8+1 cushions — cada uma com registry id, display name 
 - [x] ISC-44: soundgen gen produz mp3 real em auditions/ (testado, 1 geração)
 - [x] ISC-45: soundgen install converte pra OGG mono 44.1kHz no path do mod (testado, original restaurado)
 - [x] ISC-46: ferramenta commitada (6b7113a); auditions/ no .gitignore
+
+### Ciclo 9 — refatoração total de nomes (2026-06-12)
+
+Mapa de verdade (OLD id | OLD sound/ogg → NEW id | NEW base | label | subtitle key):
+
+| OLD id | OLD sound | NEW id | base | label | subtitle |
+|--------|-----------|--------|------|-------|----------|
+| wet_cushion | wet_fart | wet_cushion | wet | Wet One | subtitles.artifarts.wet |
+| silent_cushion | silent_deadly | ninja_cushion | ninja | Silent but Deadly | subtitles.artifarts.ninja |
+| squeaky_cushion | high_pitched_squeak | squeaky_cushion | squeaky | Cheek Squeak | subtitles.artifarts.squeaky |
+| rumble_cushion | deep_rumble | **thunder_cushion** | thunder | Thunder from Down Under | subtitles.artifarts.thunder |
+| rapid_cushion | rapid_fire | smg_cushion | smg | Machine Gun | subtitles.artifarts.smg |
+| trumpet_cushion | trouser_trumpet | trumpet_cushion | trumpet | Trouser Trumpet | subtitles.artifarts.trumpet |
+| siren_cushion | alarm_fart | alarm_cushion | alarm | Alarm | subtitles.artifarts.alarm |
+| **thunder_cushion** | thunder_crack | hindenburg_cushion | hindenburg | Hindenburg | subtitles.artifarts.hindenburg |
+| master_cushion | master | allthefartium_cushion | allthefartium | Allthefartium | subtitles.artifarts.allthefartium |
+
+**COLISÃO:** `thunder_cushion` é OLD#8→hindenburg E NEW#4←rumble. Renomear `thunder→hindenburg` ANTES de `rumble→thunder`. Por isso: full-file rewrite + git mv ordenado, NUNCA sed global em `thunder`/`rumble`.
+
+- [ ] ISC-69: ArtifactsItems.java — 9 itens com novos ids + field names + sound refs
+- [ ] ISC-70: ArtifartsSounds.java — 9 sound events por base name
+- [ ] ISC-71: Artifarts.java — creative tab com 9 refs novas
+- [ ] ISC-72: sounds.json — 9 keys = base; allthefartium lista os 8 .ogg base
+- [ ] ISC-73: en_us.json — 9 labels novos + 9 subtitle keys normalizadas (subtitles.artifarts.<base>)
+- [ ] ISC-74: 8 .ogg renomeados pra <base>.ogg (sem colisão de sobrescrita)
+- [ ] ISC-75: 9 .png item renomeados pra <newid>.png (thunder→hindenburg antes de rumble→thunder)
+- [ ] ISC-76: 9 models renomeados + texture ref interna = artifarts:item/<newid>
+- [ ] ISC-77: curios tag seat.json com os 9 ids novos
+- [ ] ISC-78: recipe renomeada allthefartium_cushion.json, 8 ingredientes + result novos
+- [ ] ISC-79: compileJava BUILD SUCCESSFUL
+- [ ] ISC-80: runClient sobe, 11 curio slots, zero "Missing sound for event: artifarts"
+- [ ] ISC-81: Anti: rg por nomes antigos (silent_cushion|rumble_cushion|rapid_cushion|siren_cushion|master_cushion|wet_fart|silent_deadly|high_pitched_squeak|deep_rumble|rapid_fire|trouser_trumpet|alarm_fart|thunder_crack|"master") em src/ retorna vazio
+- [ ] ISC-82: Anti: nenhum .png/.ogg perdido na colisão (9 png + 8 ogg + 9 models contados)
+- [ ] ISC-83: Anti: nenhum arquivo com nome OLD sobrevive (ls não mostra rumble_cushion/siren_cushion/etc)
 
 ## Test Strategy
 

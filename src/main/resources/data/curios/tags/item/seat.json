@@ -1,13 +1,13 @@
 {
   "values": [
     "artifarts:wet_cushion",
-    "artifarts:silent_cushion",
+    "artifarts:ninja_cushion",
     "artifarts:squeaky_cushion",
-    "artifarts:rumble_cushion",
-    "artifarts:rapid_cushion",
-    "artifarts:trumpet_cushion",
-    "artifarts:siren_cushion",
     "artifarts:thunder_cushion",
-    "artifarts:master_cushion"
+    "artifarts:smg_cushion",
+    "artifarts:trumpet_cushion",
+    "artifarts:alarm_cushion",
+    "artifarts:hindenburg_cushion",
+    "artifarts:allthefartium_cushion"
   ]
 }

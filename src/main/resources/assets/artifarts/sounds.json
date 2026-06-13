@@ -1,47 +1,47 @@
 {
-  "wet_fart": {
-    "sounds": ["artifarts:artifarts/wet_fart"],
-    "subtitle": "subtitles.artifarts.wet_fart"
+  "wet": {
+    "sounds": ["artifarts:artifarts/wet"],
+    "subtitle": "subtitles.artifarts.wet"
   },
-  "silent_deadly": {
-    "sounds": ["artifarts:artifarts/silent_deadly"],
-    "subtitle": "subtitles.artifarts.silent_deadly"
+  "ninja": {
+    "sounds": ["artifarts:artifarts/ninja"],
+    "subtitle": "subtitles.artifarts.ninja"
   },
-  "high_pitched_squeak": {
-    "sounds": ["artifarts:artifarts/high_pitched_squeak"],
-    "subtitle": "subtitles.artifarts.high_pitched_squeak"
+  "squeaky": {
+    "sounds": ["artifarts:artifarts/squeaky"],
+    "subtitle": "subtitles.artifarts.squeaky"
   },
-  "deep_rumble": {
-    "sounds": ["artifarts:artifarts/deep_rumble"],
-    "subtitle": "subtitles.artifarts.deep_rumble"
+  "thunder": {
+    "sounds": ["artifarts:artifarts/thunder"],
+    "subtitle": "subtitles.artifarts.thunder"
   },
-  "rapid_fire": {
-    "sounds": ["artifarts:artifarts/rapid_fire"],
-    "subtitle": "subtitles.artifarts.rapid_fire"
+  "smg": {
+    "sounds": ["artifarts:artifarts/smg"],
+    "subtitle": "subtitles.artifarts.smg"
   },
-  "trouser_trumpet": {
-    "sounds": ["artifarts:artifarts/trouser_trumpet"],
-    "subtitle": "subtitles.artifarts.trouser_trumpet"
+  "trumpet": {
+    "sounds": ["artifarts:artifarts/trumpet"],
+    "subtitle": "subtitles.artifarts.trumpet"
   },
-  "alarm_fart": {
-    "sounds": ["artifarts:artifarts/alarm_fart"],
-    "subtitle": "subtitles.artifarts.alarm_fart"
+  "alarm": {
+    "sounds": ["artifarts:artifarts/alarm"],
+    "subtitle": "subtitles.artifarts.alarm"
   },
-  "thunder_crack": {
-    "sounds": ["artifarts:artifarts/thunder_crack"],
-    "subtitle": "subtitles.artifarts.thunder_crack"
+  "hindenburg": {
+    "sounds": ["artifarts:artifarts/hindenburg"],
+    "subtitle": "subtitles.artifarts.hindenburg"
   },
-  "master": {
+  "allthefartium": {
     "sounds": [
-      "artifarts:artifarts/wet_fart",
-      "artifarts:artifarts/silent_deadly",
-      "artifarts:artifarts/high_pitched_squeak",
-      "artifarts:artifarts/deep_rumble",
-      "artifarts:artifarts/rapid_fire",
-      "artifarts:artifarts/trouser_trumpet",
-      "artifarts:artifarts/alarm_fart",
-      "artifarts:artifarts/thunder_crack"
+      "artifarts:artifarts/wet",
+      "artifarts:artifarts/ninja",
+      "artifarts:artifarts/squeaky",
+      "artifarts:artifarts/thunder",
+      "artifarts:artifarts/smg",
+      "artifarts:artifarts/trumpet",
+      "artifarts:artifarts/alarm",
+      "artifarts:artifarts/hindenburg"
     ],
-    "subtitle": "subtitles.artifarts.master"
+    "subtitle": "subtitles.artifarts.allthefartium"
   }
 }

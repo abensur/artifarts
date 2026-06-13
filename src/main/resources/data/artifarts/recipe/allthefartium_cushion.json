@@ -8,17 +8,17 @@
   ],
   "key": {
     "A": { "item": "artifarts:wet_cushion" },
-    "B": { "item": "artifarts:silent_cushion" },
+    "B": { "item": "artifarts:ninja_cushion" },
     "C": { "item": "artifarts:squeaky_cushion" },
-    "D": { "item": "artifarts:rumble_cushion" },
-    "E": { "item": "artifarts:rapid_cushion" },
+    "D": { "item": "artifarts:thunder_cushion" },
+    "E": { "item": "artifarts:smg_cushion" },
     "F": { "item": "artifarts:trumpet_cushion" },
-    "G": { "item": "artifarts:siren_cushion" },
-    "H": { "item": "artifarts:thunder_cushion" },
+    "G": { "item": "artifarts:alarm_cushion" },
+    "H": { "item": "artifarts:hindenburg_cushion" },
     "I": { "item": "minecraft:diamond" }
   },
   "result": {
-    "id": "artifarts:master_cushion",
+    "id": "artifarts:allthefartium_cushion",
     "count": 1
   }
 }
