@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "artifacts" }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "artifacts:whoopee_cushion" },
+    { "item": "minecraft:water_bucket" }
+  ],
+  "result": {
+    "id": "artifarts:wet_cushion",
+    "count": 1
+  }
+}

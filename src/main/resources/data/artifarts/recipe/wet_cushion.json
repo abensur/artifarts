@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:leather" },
+    { "item": "minecraft:wind_charge" },
+    { "item": "minecraft:water_bucket" }
+  ],
+  "result": {
+    "id": "artifarts:wet_cushion",
+    "count": 1
+  }
+}
