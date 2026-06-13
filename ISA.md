@@ -211,3 +211,9 @@ Mapa de verdade (OLD id | OLD sound/ogg → NEW id | NEW base | label | subtitle
 - 2026-06-13: #1 Crossover Artifacts testado — adicionado Artifacts 13.2.1 (Modrinth maven) como runtimeOnly (dev-only, fora do jar). runClient: 1299→1310 recipes sem erro de parse, 12 curio slots, `artifacts:whoopee_cushion` resolve → as 8 receitas gateadas ativam corretamente quando Artifacts presente. VERIFICADO.
 - 2026-06-13: #3 GitHub — auto-mode classifier bloqueou repo PÚBLICO (aprovação vaga p/ ação irreversível, correto). Perguntei explicitamente; Abe escolheu PRIVADO. Criado github.com/abensur/artifarts (privado, branch main, push ok), topics minecraft/minecraft-mod/neoforge/curios. Scan de segurança pré-push limpo (sem key/paths/dados pessoais).
 - 2026-06-13: #2 (testar jar em instância real) e #4 (publicar CurseForge/Modrinth) = handoff pro Abe — exigem launcher gráfico e contas/credenciais das plataformas. Tudo preparado: Artifarts.jar, icon.png, lineup.png, PUBLISHING.md.
+
+## Decisions — Ciclo 15 (tooltip estilo Artifacts + atributo Flatulence)
+
+- 2026-06-13: Replicar o tooltip do Whoopee Cushion do Artifacts: nome colorido, linha "Slot:" (auto do Curios), descrição cinza, "When equipped: +X Flatulence" (modifier renderizado pelo Curios). Auto-contido: atributo próprio artifarts:flatulence (não depende do Artifacts).
+- 2026-06-13: Atributo FLATULENCE (RangedAttribute 0..1) anexado ao player via EntityAttributeModificationEvent. WhoopeeItem fornece modifier (Curios) por item. FartHandler passa a usar getAttributeValue(FLATULENCE) como chance (antes fixo 0.20) — número do tooltip = chance real, igual Artifacts.
+- 2026-06-13: Valores por item (0.08–0.16): wet .12, ninja .08, squeaky .10, thunder .14, smg .16, trumpet .12, alarm .10, booty .16, allthefartium .16. Cor do nome: BLUE pros 8, LIGHT_PURPLE (raridade vanilla mais alta) pra allthefartium.
