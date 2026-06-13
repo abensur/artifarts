@@ -198,3 +198,10 @@ Mapa de verdade (OLD id | OLD sound/ogg → NEW id | NEW base | label | subtitle
 - 2026-06-13: Itens temáticos — wet=water_bucket (balde volta via crafting remainder vanilla), ninja=phantom_membrane, squeaky=piston, thunder=lightning_rod, smg=repeater, trumpet=note_block (bell/goat_horn descartados: não-craftáveis), alarm=clock, booty=tnt.
 - 2026-06-13: Allthefartium reescrita: shapeless dos 8 cushions, diamante REMOVIDO (era shaped 3x3+diamante).
 - 2026-06-13: Verificação — "Loaded 1299 recipes" sem erro/warn de parse; 9 receitas nossas carregam no dev (8 alt + master), 8 Artifacts gateadas fora. Teste de craft in-game é do Abe; variantes Artifacts não testáveis no dev (sem o mod).
+
+## Decisions — Ciclo 13 (limpeza + kit de publicação)
+
+- 2026-06-13: Removida cruft stale: whoopee_original.png (placeholder não-usado), DESIGN.md (plano inicial obsoleto — dizia 1.21.2/Master Cushion/render na cabeça), docs/superpowers/plans/ (plano com nomes antigos), tools/soundgen.ts (redundante com soundlab.ts).
+- 2026-06-13: neoforge.mods.toml — descrição atualizada pra refletir o real (sneak trigger, Allthefartium); declarada dependência OPCIONAL em artifacts. gradle.properties idem.
+- 2026-06-13: Branding gerado via ImageMagick a partir das texturas reais (pixel-crisp, -filter point): icon.png 512×512 (allthefartium em gradiente roxo) + lineup.png 360×360 (grade 3×3 dos 9). Autêntico ao pixel art do mod, sem IA.
+- 2026-06-13: Docs de publicação: LICENSE (MIT, © Abe), README.md (repo), PUBLISHING.md (textos prontos CurseForge/Modrinth, summary/descrição/deps obrigatórias=Curios opcionais=Artifacts, categorias, checklist). build SUCCESSFUL → Artifarts.jar 127k.
