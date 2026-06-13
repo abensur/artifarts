@@ -181,3 +181,7 @@ Mapa de verdade (OLD id | OLD sound/ogg → NEW id | NEW base | label | subtitle
 - 2026-06-12: Esquema final <base>_cushion / sound <base> / <base>.ogg / subtitles.artifarts.<base>. Bases: wet ninja squeaky thunder smg trumpet alarm hindenburg allthefartium.
 - 2026-06-12: Backward-compat — rename de registry id QUEBRA cushions em mundos salvos (viram ar). Assumido aceitável: mod NÃO-RELEASED, só existe o mundo de dev. Sem MissingMappingsEvent. Se publicar depois, adicionar remap old→new.
 - 2026-06-12: Escopo — Forge sinalizou que soundgen.ts/soundlab.ts (fora de src/) tinham nomes antigos; incluídos no rename pois "troca em tudo" os abrange e o SoundLab é usado pra iterar. auditions/ (gitignored, candidatos antigos) NÃO migrado — pastas com nome velho ficam órfãs mas inofensivas.
+
+## Decisions — Ciclo 10
+
+- 2026-06-12: hindenburg_cushion → booty_cushion (label "Booty Bomb"). Motivo: a textura final lê como bomba-cartoon, não dirigível. Rename de token único sem colisão (booty inexistia): git mv dos 3 assets + sed hindenburg→booty / HINDENBURG→BOOTY / "Hindenburg"→"Booty Bomb". Forge dispensado (E2, sem colisão, contexto todo em mãos). Compile SUCCESSFUL. Backward-compat: mesmo caso — mod não-released, mundo de dev only.
