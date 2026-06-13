@@ -49,6 +49,10 @@ repositories {
         name = "CurseForge"
         url = uri("https://curse.maven.dev/")
     }
+    maven {
+        name = "Modrinth"
+        url = uri("https://api.modrinth.com/maven")
+    }
 }
 
 dependencies {
@@ -57,6 +61,10 @@ dependencies {
     // Curios API for custom equipment slots
     compileOnly("top.theillusivec4.curios:curios-neoforge:${project.properties["curios_version"]}")
     runtimeOnly("top.theillusivec4.curios:curios-neoforge:${project.properties["curios_version"]}")
+
+    // Dev-only: Artifacts, to test the Whoopee Cushion crafting crossover in-game.
+    // runtimeOnly so it is NOT bundled into the published jar.
+    runtimeOnly("maven.modrinth:artifacts:13.2.1")
 }
 
 tasks.withType<JavaCompile> {
