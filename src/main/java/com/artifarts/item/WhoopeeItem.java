@@ -50,7 +50,7 @@ public class WhoopeeItem extends Item implements ICurioItem {
     }
 
     public static WhoopeeItem create(Supplier<SoundEvent> sound, double flatulence, ChatFormatting nameColor) {
-        return new WhoopeeItem(sound, flatulence, nameColor, new Item.Properties());
+        return new WhoopeeItem(sound, flatulence, nameColor, new Item.Properties().stacksTo(1));
     }
 
     public SoundEvent getSound() {
