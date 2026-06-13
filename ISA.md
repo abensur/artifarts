@@ -185,3 +185,9 @@ Mapa de verdade (OLD id | OLD sound/ogg → NEW id | NEW base | label | subtitle
 ## Decisions — Ciclo 10
 
 - 2026-06-12: hindenburg_cushion → booty_cushion (label "Booty Bomb"). Motivo: a textura final lê como bomba-cartoon, não dirigível. Rename de token único sem colisão (booty inexistia): git mv dos 3 assets + sed hindenburg→booty / HINDENBURG→BOOTY / "Hindenburg"→"Booty Bomb". Forge dispensado (E2, sem colisão, contexto todo em mãos). Compile SUCCESSFUL. Backward-compat: mesmo caso — mod não-released, mundo de dev only.
+
+## Decisions — Ciclo 11
+
+- 2026-06-13: Gatilho do som mudou de EQUIPAR (CurioChangeEvent) → SNEAK-PRESS, igual o Whoopee Cushion do Artifacts. Pesquisei a fonte real (ochotonida/artifacts, branch 1.21.1, mixin/attribute/flatulence/EntityMixin.java): hook em setShiftKeyDown na transição not→down, server-side, chance = atributo FLATULENCE (0.12 default), playSound com pitch 0.9+rand*0.2 + gameEvent FART.
+- 2026-06-13: Implementação sem mixin — FartHandler escuta PlayerTickEvent.Post, detecta transição via player.isShiftKeyDown() vs flag em getPersistentData("artifarts:was_sneaking"), consulta CuriosApi.findCurios("seat"), toca o som do cushion equipado. Chance 0.20 (acima dos 0.12 do Artifacts; é mod de comédia). Removido EquipmentSoundHandler.
+- 2026-06-13: gameEvent(FART) do Artifacts (vibração p/ sculk sensor) NÃO replicado — fora de escopo; só o som importa aqui.
