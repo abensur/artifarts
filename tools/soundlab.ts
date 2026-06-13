@@ -27,7 +27,7 @@ const SOUNDS: Record<string, { display: string; prompt: string; dur: number }> =
   smg:        { display: "Machine Gun",             prompt: "Cartoon machine gun fart, fast sequence of short comedic toots, rhythmic pop pop pop", dur: 1.8 },
   trumpet:    { display: "Trouser Trumpet",         prompt: "Comedic brass trumpet blat fart, honking bratty fanfare, cartoon style, punchy", dur: 1.5 },
   alarm:      { display: "Alarm",                   prompt: "Cartoon siren fart, squeaky pitch rising and falling like an alarm, comical wail, abrupt stop", dur: 1.8 },
-  hindenburg: { display: "Hindenburg",              prompt: "Huge cartoon explosion fart, big comedic boom with raspberry flutter and short echo", dur: 2.0 },
+  booty: { display: "Booty Bomb",              prompt: "Huge cartoon explosion fart, big comedic boom with raspberry flutter and short echo", dur: 2.0 },
 };
 
 function apiKey(): string {

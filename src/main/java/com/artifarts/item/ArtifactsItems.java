@@ -36,8 +36,8 @@ public class ArtifactsItems {
     public static final DeferredItem<WhoopeeItem> ALARM_CUSHION = ITEMS.register(
         "alarm_cushion", () -> new WhoopeeItem(ArtifartsSounds.ALARM, new Item.Properties()));
 
-    public static final DeferredItem<WhoopeeItem> HINDENBURG_CUSHION = ITEMS.register(
-        "hindenburg_cushion", () -> new WhoopeeItem(ArtifartsSounds.HINDENBURG, new Item.Properties()));
+    public static final DeferredItem<WhoopeeItem> BOOTY_CUSHION = ITEMS.register(
+        "booty_cushion", () -> new WhoopeeItem(ArtifartsSounds.BOOTY, new Item.Properties()));
 
     public static final DeferredItem<WhoopeeItem> ALLTHEFARTIUM_CUSHION = ITEMS.register(
         "allthefartium_cushion", () -> new WhoopeeItem(ArtifartsSounds.ALLTHEFARTIUM, new Item.Properties()));

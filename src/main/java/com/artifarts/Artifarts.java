@@ -40,7 +40,7 @@ public class Artifarts {
                 output.accept(ArtifactsItems.SMG_CUSHION.get());
                 output.accept(ArtifactsItems.TRUMPET_CUSHION.get());
                 output.accept(ArtifactsItems.ALARM_CUSHION.get());
-                output.accept(ArtifactsItems.HINDENBURG_CUSHION.get());
+                output.accept(ArtifactsItems.BOOTY_CUSHION.get());
                 output.accept(ArtifactsItems.ALLTHEFARTIUM_CUSHION.get());
             })
             .build());

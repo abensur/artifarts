@@ -10,7 +10,7 @@
  *   bun tools/soundgen.ts install auditions/<sound_name>/v2.mp3 <sound_name>
  *     → src/main/resources/assets/artifarts/sounds/artifarts/<sound_name>.ogg
  *
- * Valid sound names: wet ninja squeaky thunder smg trumpet alarm hindenburg
+ * Valid sound names: wet ninja squeaky thunder smg trumpet alarm booty
  */
 import { $ } from "bun";
 import { mkdirSync, existsSync, readFileSync } from "node:fs";
@@ -18,7 +18,7 @@ import { join, dirname } from "node:path";
 
 const MOD_SOUNDS = join(import.meta.dir, "..", "src/main/resources/assets/artifarts/sounds/artifarts");
 const AUDITIONS = join(import.meta.dir, "..", "auditions");
-const VALID = ["wet", "ninja", "squeaky", "thunder", "smg", "trumpet", "alarm", "hindenburg"];
+const VALID = ["wet", "ninja", "squeaky", "thunder", "smg", "trumpet", "alarm", "booty"];
 
 function apiKey(): string {
   if (process.env.ELEVENLABS_API_KEY) return process.env.ELEVENLABS_API_KEY;

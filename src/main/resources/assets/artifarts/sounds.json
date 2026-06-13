@@ -27,9 +27,9 @@
     "sounds": ["artifarts:artifarts/alarm"],
     "subtitle": "subtitles.artifarts.alarm"
   },
-  "hindenburg": {
-    "sounds": ["artifarts:artifarts/hindenburg"],
-    "subtitle": "subtitles.artifarts.hindenburg"
+  "booty": {
+    "sounds": ["artifarts:artifarts/booty"],
+    "subtitle": "subtitles.artifarts.booty"
   },
   "allthefartium": {
     "sounds": [
@@ -40,7 +40,7 @@
       "artifarts:artifarts/smg",
       "artifarts:artifarts/trumpet",
       "artifarts:artifarts/alarm",
-      "artifarts:artifarts/hindenburg"
+      "artifarts:artifarts/booty"
     ],
     "subtitle": "subtitles.artifarts.allthefartium"
   }

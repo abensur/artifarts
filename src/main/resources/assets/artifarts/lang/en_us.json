@@ -6,7 +6,7 @@
   "item.artifarts.smg_cushion": "Machine Gun",
   "item.artifarts.trumpet_cushion": "Trouser Trumpet",
   "item.artifarts.alarm_cushion": "Alarm",
-  "item.artifarts.hindenburg_cushion": "Hindenburg",
+  "item.artifarts.booty_cushion": "Booty Bomb",
   "item.artifarts.allthefartium_cushion": "Allthefartium",
   "curios.identifier.seat": "Seat",
   "itemGroup.artifarts": "Artifarts",
@@ -17,6 +17,6 @@
   "subtitles.artifarts.smg": "Machine gun fart",
   "subtitles.artifarts.trumpet": "Trouser trumpet",
   "subtitles.artifarts.alarm": "Alarm fart",
-  "subtitles.artifarts.hindenburg": "Hindenburg explosion",
+  "subtitles.artifarts.booty": "Booty Bomb explosion",
   "subtitles.artifarts.allthefartium": "All farts at once"
 }

@@ -25,7 +25,7 @@ public class ArtifartsSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> SMG = register("smg");
     public static final DeferredHolder<SoundEvent, SoundEvent> TRUMPET = register("trumpet");
     public static final DeferredHolder<SoundEvent, SoundEvent> ALARM = register("alarm");
-    public static final DeferredHolder<SoundEvent, SoundEvent> HINDENBURG = register("hindenburg");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BOOTY = register("booty");
     public static final DeferredHolder<SoundEvent, SoundEvent> ALLTHEFARTIUM = register("allthefartium");
 
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
