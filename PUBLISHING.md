@@ -59,13 +59,13 @@ Equip a cushion in the **Seat** slot (added through **Curios**). After that, eve
 
 Every cushion is a simple shapeless recipe — **a base plus one themed item**:
 
-- **Base:** the Artifacts *Whoopee Cushion* (if you have Artifacts installed), **or** `Leather + Wind Charge` as a fallback that always works.
+- **Base:** the Artifacts *Whoopee Cushion* (if you have Artifacts installed), **or** `Leather + Slimeball` as a fallback that always works.
 - **Themed item:** Wet One = Water Bucket (you keep the bucket) · Silent but Deadly = Phantom Membrane · Cheek Squeak = Piston · Thunder from Down Under = Lightning Rod · Machine Gun = Repeater · Trouser Trumpet = Note Block · Alarm = Clock · Booty Bomb = TNT.
 - **Allthefartium Cushion:** all eight cushions together.
 
 ## Requirements
 
-- **NeoForge** for Minecraft **1.21.1**
+- **Forge** for Minecraft **1.20.1**
 - **Curios API** (required — provides the equipment slot)
 - **Artifacts** (optional — unlocks the Whoopee Cushion crafting variants)
 ```
@@ -77,20 +77,20 @@ Every cushion is a simple shapeless recipe — **a base plus one themed item**:
 ### Required
 | Mod | Platform slug | Notes |
 |-----|---------------|-------|
-| NeoForge 21.1+ | (loader) | Minecraft 1.21.1 |
+| Forge 47+ | (loader) | Minecraft 1.20.1 |
 | Curios API | CurseForge: `curios` · Modrinth: `curios` | Provides the custom Seat slot — the mod will not function without it |
 
 ### Optional
 | Mod | Platform slug | Notes |
 |-----|---------------|-------|
-| Artifacts | CurseForge: `artifacts` · Modrinth: `artifacts` | Enables crafting cushions from the Whoopee Cushion; without it, the `Leather + Wind Charge` recipes are used |
+| Artifacts | CurseForge: `artifacts` · Modrinth: `artifacts` | Enables crafting cushions from the Whoopee Cushion; without it, the `Leather + Slimeball` recipes are used |
 
 ---
 
 ## Platform metadata
 
-- **Minecraft versions:** 1.21.1
-- **Mod loaders:** NeoForge
+- **Minecraft versions:** 1.20.1
+- **Mod loaders:** Forge
 - **Environment:** Client and server (`side = BOTH`)
 - **License:** MIT
 - **Categories / tags:** Cosmetic, Equipment, Fun / Memes, Curios-compatible
@@ -105,9 +105,9 @@ Every cushion is a simple shapeless recipe — **a base plus one themed item**:
 
 ## Pre-release checklist
 
-- [ ] Bump `mod_version` in `gradle.properties` and the version in `neoforge.mods.toml`
+- [ ] Bump `mod_version` in `gradle.properties` and the version in `mods.toml`
 - [ ] `./gradlew build` → grab the jar from `build/libs/`
 - [ ] Test the jar in a real instance with Curios installed (and once more with Artifacts added)
 - [ ] Upload `icon.png` as the project icon and `lineup.png` to the gallery
 - [ ] Set the required (Curios) and optional (Artifacts) dependencies
-- [ ] Tag the Minecraft version (1.21.1) and loader (NeoForge)
+- [ ] Tag the Minecraft version (1.20.1) and loader (Forge)

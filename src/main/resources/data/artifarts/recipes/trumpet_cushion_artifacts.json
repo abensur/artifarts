@@ -1,6 +1,6 @@
 {
-  "neoforge:conditions": [
-    { "type": "neoforge:mod_loaded", "modid": "artifacts" }
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "artifacts" }
   ],
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
@@ -9,7 +9,7 @@
     { "item": "minecraft:note_block" }
   ],
   "result": {
-    "id": "artifarts:trumpet_cushion",
+    "item": "artifarts:trumpet_cushion",
     "count": 1
   }
 }

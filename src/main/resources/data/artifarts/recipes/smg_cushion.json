@@ -3,11 +3,11 @@
   "category": "misc",
   "ingredients": [
     { "item": "minecraft:leather" },
-    { "item": "minecraft:wind_charge" },
-    { "item": "minecraft:lightning_rod" }
+    { "item": "minecraft:slime_ball" },
+    { "item": "minecraft:repeater" }
   ],
   "result": {
-    "id": "artifarts:thunder_cushion",
+    "item": "artifarts:smg_cushion",
     "count": 1
   }
 }

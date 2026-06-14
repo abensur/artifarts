@@ -3,11 +3,11 @@
   "category": "misc",
   "ingredients": [
     { "item": "minecraft:leather" },
-    { "item": "minecraft:wind_charge" },
+    { "item": "minecraft:slime_ball" },
     { "item": "minecraft:tnt" }
   ],
   "result": {
-    "id": "artifarts:booty_cushion",
+    "item": "artifarts:booty_cushion",
     "count": 1
   }
 }

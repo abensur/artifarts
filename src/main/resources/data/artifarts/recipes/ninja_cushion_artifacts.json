@@ -1,15 +1,15 @@
 {
-  "neoforge:conditions": [
-    { "type": "neoforge:mod_loaded", "modid": "artifacts" }
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "artifacts" }
   ],
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
     { "item": "artifacts:whoopee_cushion" },
-    { "item": "minecraft:clock" }
+    { "item": "minecraft:phantom_membrane" }
   ],
   "result": {
-    "id": "artifarts:alarm_cushion",
+    "item": "artifarts:ninja_cushion",
     "count": 1
   }
 }

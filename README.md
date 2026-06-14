@@ -8,8 +8,8 @@
 
 Eight fart-sound cushions you equip in a custom Curios slot — each with a chance to rip one every time you sneak — plus the **Allthefartium Cushion** that plays them all.
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-62b47a)](https://www.minecraft.net/)
-[![NeoForge](https://img.shields.io/badge/NeoForge-21.1-orange)](https://neoforged.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62b47a)](https://www.minecraft.net/)
+[![Forge](https://img.shields.io/badge/Forge-47-orange)](https://files.minecraftforge.net/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
 <img src="lineup.png" width="360" alt="All nine cushions">
@@ -36,15 +36,15 @@ Equip a cushion in the **Seat** slot (added via Curios). From then on, every tim
 
 | Mod | Requirement | Why |
 |-----|-------------|-----|
-| [NeoForge](https://neoforged.net/) 21.1+ (MC 1.21.1) | **Required** | Mod loader |
-| [Curios API](https://www.curseforge.com/minecraft/mc-mods/curios) 9.5.1+ | **Required** | Provides the custom Seat equipment slot |
+| [Forge](https://files.minecraftforge.net/) 47+ (MC 1.20.1) | **Required** | Mod loader |
+| [Curios API](https://www.curseforge.com/minecraft/mc-mods/curios) 5.14.1+ | **Required** | Provides the custom Seat equipment slot |
 | [Artifacts](https://www.curseforge.com/minecraft/mc-mods/artifacts) | *Optional* | When present, cushions can be crafted directly from its Whoopee Cushion |
 
 ## Crafting
 
 Every cushion is a shapeless recipe: **a base + one themed item**.
 
-- **Base** — the Artifacts *Whoopee Cushion* (if Artifacts is installed), **or** `Leather + Wind Charge` as a fallback that always works.
+- **Base** — the Artifacts *Whoopee Cushion* (if Artifacts is installed), **or** `Leather + Slimeball` as a fallback that always works.
 - **Themed item** — Wet One: water bucket (bucket is returned) · Silent but Deadly: phantom membrane · Cheek Squeak: piston · Thunder from Down Under: lightning rod · Machine Gun: repeater · Trouser Trumpet: note block · Alarm: clock · Booty Bomb: TNT.
 - **Allthefartium Cushion** — all eight cushions together, shapeless.
 

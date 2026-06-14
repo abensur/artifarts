@@ -5,11 +5,11 @@ import com.artifarts.sound.ArtifartsSounds;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -18,7 +18,7 @@ import org.slf4j.LoggerFactory;
  *
  * Registers items, sound events, and the Artifarts creative tab.
  * The Curios "seat" slot itself is data-driven: see
- * data/artifarts/curios/slots/seat.json and data/curios/tags/item/seat.json.
+ * data/artifarts/curios/slots/seat.json and data/curios/tags/items/seat.json.
  */
 @Mod(Artifarts.MOD_ID)
 public class Artifarts {
@@ -28,7 +28,7 @@ public class Artifarts {
     public static final DeferredRegister<CreativeModeTab> TABS =
         DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ARTIFARTS_TAB =
+    public static final RegistryObject<CreativeModeTab> ARTIFARTS_TAB =
         TABS.register("artifarts", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.artifarts"))
             .icon(() -> ArtifactsItems.ALLTHEFARTIUM_CUSHION.get().getDefaultInstance())
@@ -45,8 +45,10 @@ public class Artifarts {
             })
             .build());
 
-    public Artifarts(ModContainer modContainer, IEventBus modEventBus) {
+    public Artifarts() {
         LOGGER.info("Artifarts mod initializing...");
+
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
         ArtifactsItems.ITEMS.register(modEventBus);
         ArtifartsSounds.SOUNDS.register(modEventBus);

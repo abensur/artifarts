@@ -1,6 +1,6 @@
 {
-  "neoforge:conditions": [
-    { "type": "neoforge:mod_loaded", "modid": "artifacts" }
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "artifacts" }
   ],
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
@@ -9,7 +9,7 @@
     { "item": "minecraft:lightning_rod" }
   ],
   "result": {
-    "id": "artifarts:thunder_cushion",
+    "item": "artifarts:thunder_cushion",
     "count": 1
   }
 }

@@ -1,15 +1,15 @@
 {
-  "neoforge:conditions": [
-    { "type": "neoforge:mod_loaded", "modid": "artifacts" }
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "artifacts" }
   ],
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
     { "item": "artifacts:whoopee_cushion" },
-    { "item": "minecraft:tnt" }
+    { "item": "minecraft:repeater" }
   ],
   "result": {
-    "id": "artifarts:booty_cushion",
+    "item": "artifarts:smg_cushion",
     "count": 1
   }
 }

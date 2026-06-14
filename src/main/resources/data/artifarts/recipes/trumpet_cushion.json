@@ -3,11 +3,11 @@
   "category": "misc",
   "ingredients": [
     { "item": "minecraft:leather" },
-    { "item": "minecraft:wind_charge" },
-    { "item": "minecraft:phantom_membrane" }
+    { "item": "minecraft:slime_ball" },
+    { "item": "minecraft:note_block" }
   ],
   "result": {
-    "id": "artifarts:ninja_cushion",
+    "item": "artifarts:trumpet_cushion",
     "count": 1
   }
 }

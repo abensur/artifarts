@@ -1,15 +1,15 @@
 {
-  "neoforge:conditions": [
-    { "type": "neoforge:mod_loaded", "modid": "artifacts" }
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "artifacts" }
   ],
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
     { "item": "artifacts:whoopee_cushion" },
-    { "item": "minecraft:phantom_membrane" }
+    { "item": "minecraft:tnt" }
   ],
   "result": {
-    "id": "artifarts:ninja_cushion",
+    "item": "artifarts:booty_cushion",
     "count": 1
   }
 }

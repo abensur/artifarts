@@ -85,8 +85,7 @@ public class WhoopeeItem extends Item implements ICurioItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip,
-                                TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("tooltip.artifarts.increases_flatulence")
             .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.empty());
@@ -95,6 +94,6 @@ public class WhoopeeItem extends Item implements ICurioItem {
                 FLATULENCE_FORMAT.format(flatulence),
                 Component.translatable("attribute.name.artifarts.flatulence"))
             .withStyle(ChatFormatting.BLUE));
-        super.appendHoverText(stack, context, tooltip, flag);
+        super.appendHoverText(stack, level, tooltip, flag);
     }
 }

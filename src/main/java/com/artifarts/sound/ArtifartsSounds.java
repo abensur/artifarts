@@ -1,11 +1,11 @@
 package com.artifarts.sound;
 
 import com.artifarts.Artifarts;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
 /**
  * Sound registry for Artifarts mod.
@@ -16,20 +16,20 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  */
 public class ArtifartsSounds {
     public static final DeferredRegister<SoundEvent> SOUNDS =
-        DeferredRegister.create(Registries.SOUND_EVENT, Artifarts.MOD_ID);
+        DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, Artifarts.MOD_ID);
 
-    public static final DeferredHolder<SoundEvent, SoundEvent> WET = register("wet");
-    public static final DeferredHolder<SoundEvent, SoundEvent> NINJA = register("ninja");
-    public static final DeferredHolder<SoundEvent, SoundEvent> SQUEAKY = register("squeaky");
-    public static final DeferredHolder<SoundEvent, SoundEvent> THUNDER = register("thunder");
-    public static final DeferredHolder<SoundEvent, SoundEvent> SMG = register("smg");
-    public static final DeferredHolder<SoundEvent, SoundEvent> TRUMPET = register("trumpet");
-    public static final DeferredHolder<SoundEvent, SoundEvent> ALARM = register("alarm");
-    public static final DeferredHolder<SoundEvent, SoundEvent> BOOTY = register("booty");
-    public static final DeferredHolder<SoundEvent, SoundEvent> ALLTHEFARTIUM = register("allthefartium");
+    public static final RegistryObject<SoundEvent> WET = register("wet");
+    public static final RegistryObject<SoundEvent> NINJA = register("ninja");
+    public static final RegistryObject<SoundEvent> SQUEAKY = register("squeaky");
+    public static final RegistryObject<SoundEvent> THUNDER = register("thunder");
+    public static final RegistryObject<SoundEvent> SMG = register("smg");
+    public static final RegistryObject<SoundEvent> TRUMPET = register("trumpet");
+    public static final RegistryObject<SoundEvent> ALARM = register("alarm");
+    public static final RegistryObject<SoundEvent> BOOTY = register("booty");
+    public static final RegistryObject<SoundEvent> ALLTHEFARTIUM = register("allthefartium");
 
-    private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
+    private static RegistryObject<SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(
-            ResourceLocation.fromNamespaceAndPath(Artifarts.MOD_ID, name)));
+            new ResourceLocation(Artifarts.MOD_ID, name)));
     }
 }
